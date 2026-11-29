@@ -1,0 +1,6 @@
+{
+  "name": "Leo's 3D Lab — Custom 3D Models, Planes & Playable Games",
+  "description": "Explore 3D-printed planes, sculptures, and interactive marble run games designed and printed by a 14-year-old maker. Play the live marble game and order custom 3D prints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
