@@ -8,9 +8,9 @@ interface MakerVideoPlayerProps {
 }
 
 const REEL_STYLES = [
-  { shadow: 'shadow-[5px_5px_0px_#EF4444]', strip: 'bg-red-500', bar: 'bg-red-500' },
-  { shadow: 'shadow-[5px_5px_0px_#2563EB]', strip: 'bg-blue-600', bar: 'bg-amber-400' },
-  { shadow: 'shadow-[5px_5px_0px_#10B981]', strip: 'bg-emerald-500', bar: 'bg-emerald-400' },
+  { shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-950/10', strip: 'bg-gradient-to-r from-rose-500 to-amber-500', bar: 'bg-rose-500' },
+  { shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-950/10', strip: 'bg-gradient-to-r from-indigo-600 to-sky-500', bar: 'bg-amber-400' },
+  { shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-950/10', strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', bar: 'bg-emerald-400' },
 ];
 
 export const MakerVideoPlayer: React.FC<MakerVideoPlayerProps> = ({
@@ -249,9 +249,9 @@ export const MakerVideoPlayer: React.FC<MakerVideoPlayerProps> = ({
 
   return (
     <article
-      className={`rounded-2xl border-2 border-slate-900 ${style.shadow} bg-white overflow-hidden flex flex-col`}
+      className={`rounded-2xl border border-slate-200/90 ${style.shadow} bg-white overflow-hidden flex flex-col transition-shadow duration-300`}
     >
-      <div className={`h-2 w-full ${style.strip}`} />
+      <div className={`h-1 w-full ${style.strip}`} />
       <div className="relative bg-slate-900">
         <canvas
           ref={canvasRef}

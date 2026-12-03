@@ -507,42 +507,42 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
   };
 
   return (
-    <section className="rounded-2xl border-2 border-slate-900 bg-white shadow-[6px_6px_0px_#0F172A] overflow-hidden">
-      {/* Bold Blue Arcade HUD Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b-2 border-slate-900 bg-blue-600 text-white">
+    <section className="rounded-3xl border border-slate-200/90 bg-white shadow-xl shadow-slate-900/10 overflow-hidden">
+      {/* Sleek Midnight Arcade HUD Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-4 border-b border-slate-800 bg-gradient-to-r from-[#0B1120] via-indigo-950 to-[#0B1120] text-white">
         <div className="flex items-center gap-3">
           <h3 className="text-base sm:text-lg font-extrabold tracking-tight">
             Tap &amp; Play: Chain-Lift Marble Run
           </h3>
-          <span className="text-xs text-blue-100 hidden sm:inline">
+          <span className="text-xs text-indigo-200/80 hidden sm:inline">
             Inspired by Leo&apos;s real 3D print
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 sm:gap-5 text-xs sm:text-sm font-bold tabular-nums">
-          <div className="bg-slate-900/30 px-2.5 py-1 rounded-lg">
-            <span className="text-blue-100 mr-1.5">Score</span>
-            <span className="text-amber-300">{score}</span>
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-semibold tabular-nums">
+          <div className="bg-white/10 border border-white/10 px-3 py-1 rounded-full">
+            <span className="text-indigo-200 mr-1.5">Score</span>
+            <span className="text-amber-300 font-bold">{score}</span>
           </div>
-          <div className="bg-slate-900/30 px-2.5 py-1 rounded-lg">
-            <span className="text-blue-100 mr-1.5">Combo</span>
-            <span className="text-emerald-300">{combo}x</span>
+          <div className="bg-white/10 border border-white/10 px-3 py-1 rounded-full">
+            <span className="text-indigo-200 mr-1.5">Combo</span>
+            <span className="text-emerald-300 font-bold">{combo}x</span>
           </div>
           {timeLeft !== null && (
-            <div className="bg-slate-900/30 px-2.5 py-1 rounded-lg">
-              <span className="text-blue-100 mr-1.5">Time</span>
-              <span className={timeLeft <= 10 ? 'text-rose-300' : 'text-white'}>{timeLeft}s</span>
+            <div className="bg-white/10 border border-white/10 px-3 py-1 rounded-full">
+              <span className="text-indigo-200 mr-1.5">Time</span>
+              <span className={timeLeft <= 10 ? 'text-rose-300 font-bold' : 'text-white font-bold'}>{timeLeft}s</span>
             </div>
           )}
-          <div className="hidden xs:block bg-slate-900/30 px-2.5 py-1 rounded-lg">
-            <span className="text-blue-100 mr-1.5">Best</span>
-            <span>{highScore}</span>
+          <div className="hidden xs:block bg-white/10 border border-white/10 px-3 py-1 rounded-full">
+            <span className="text-indigo-200 mr-1.5">Best</span>
+            <span className="font-bold">{highScore}</span>
           </div>
           <button
             type="button"
             onClick={toggleMute}
             aria-label={muted ? 'Unmute game sounds' : 'Mute game sounds'}
-            className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border-2 border-slate-900 bg-amber-400 text-slate-950 hover:bg-amber-300 transition-colors cursor-pointer"
+            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-full bg-amber-400 text-slate-950 hover:bg-amber-300 transition-colors cursor-pointer shadow-sm"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -552,7 +552,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
       {/* Interactive Game Arena */}
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
         <div
-          className={`lg:col-span-8 relative bg-[#EFF6FF] border-b-2 lg:border-b-0 lg:border-r-2 border-slate-900 flex items-center justify-center ${
+          className={`lg:col-span-8 relative bg-[#F4F7FC] border-b lg:border-b-0 lg:border-r border-slate-200 flex items-center justify-center ${
             gameState !== 'PLAYING' ? 'min-h-[295px] sm:min-h-0' : ''
           }`}
         >
@@ -566,13 +566,13 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
 
           {/* Title Menu Overlay */}
           {gameState === 'TITLE_MENU' && (
-            <div className="absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-              <div className="max-w-md w-full bg-white rounded-2xl p-4 sm:p-6 text-center border-2 border-slate-900 shadow-[5px_5px_0px_#F59E0B]">
-                <p className="text-xs font-bold text-blue-600 mb-1">Interactive Toy Preview</p>
-                <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 mb-1.5 sm:mb-2">
+            <div className="absolute inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+              <div className="max-w-md w-full bg-white rounded-3xl p-5 sm:p-7 text-center border border-slate-200 shadow-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">Interactive Toy Preview</p>
+                <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 mb-2">
                   Test Drive Leo&apos;s Marble Run
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-600 mb-4 sm:mb-5 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
                   Drop colorful marbles onto the red S-track, tap the blue bumper pegs for bonus
                   combos, and crank the yellow gear wheel to turbo-lift marbles back to the top!
                 </p>
@@ -580,14 +580,14 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   <button
                     type="button"
                     onClick={() => startGame('arcade')}
-                    className="px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-red-500 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-xs sm:text-sm font-bold hover:bg-red-600 transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-5 py-2.5 sm:py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-md shadow-rose-600/20 text-xs sm:text-sm font-semibold hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
                   >
                     Start 45s Arcade Run
                   </button>
                   <button
                     type="button"
                     onClick={() => startGame('freeplay')}
-                    className="px-4 sm:px-5 py-2.5 sm:py-3 min-h-[44px] rounded-xl border-2 border-slate-900 bg-amber-300 text-slate-950 text-xs sm:text-sm font-bold hover:bg-amber-400 transition-colors cursor-pointer whitespace-nowrap"
+                    className="px-5 py-2.5 sm:py-3 min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
                   >
                     Free Play Mode
                   </button>
@@ -598,21 +598,21 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
 
           {/* Paused Overlay */}
           {gameState === 'PAUSED' && (
-            <div className="absolute inset-0 bg-slate-900/65 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl p-6 text-center max-w-xs w-full border-2 border-slate-900 shadow-[4px_4px_0px_#2563EB]">
+            <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl p-6 text-center max-w-xs w-full border border-slate-200 shadow-2xl">
                 <h4 className="text-xl font-extrabold text-slate-900 mb-4">Game Paused</h4>
                 <div className="flex gap-3 justify-center">
                   <button
                     type="button"
                     onClick={() => setGameState('PLAYING')}
-                    className="px-4 py-2.5 min-h-[44px] rounded-xl bg-blue-600 text-white border-2 border-slate-900 text-sm font-bold hover:bg-blue-700 cursor-pointer"
+                    className="px-4 py-2.5 min-h-[44px] rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 cursor-pointer shadow-sm"
                   >
                     Resume
                   </button>
                   <button
                     type="button"
                     onClick={() => startGame(mode)}
-                    className="px-4 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-900 bg-amber-300 text-slate-950 text-sm font-bold hover:bg-amber-400 cursor-pointer"
+                    className="px-4 py-2.5 min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 text-slate-800 text-sm font-semibold hover:bg-slate-100 cursor-pointer"
                   >
                     Restart
                   </button>
@@ -623,9 +623,9 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
 
           {/* Round Summary Overlay */}
           {gameState === 'ROUND_SUMMARY' && (
-            <div className="absolute inset-0 bg-slate-900/75 flex items-center justify-center p-4">
-              <div className="bg-white rounded-2xl p-6 text-center max-w-sm w-full border-2 border-slate-900 shadow-[5px_5px_0px_#10B981]">
-                <p className="text-xs font-bold text-emerald-600 mb-1">Time&apos;s Up!</p>
+            <div className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+              <div className="bg-white rounded-3xl p-6 text-center max-w-sm w-full border border-slate-200 shadow-2xl">
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-600 mb-1">Time&apos;s Up!</p>
                 <h4 className="text-2xl font-extrabold text-slate-900 mb-1 tabular-nums">
                   Final Score: {score}
                 </h4>
@@ -636,14 +636,14 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   <button
                     type="button"
                     onClick={() => startGame('arcade')}
-                    className="px-5 py-3 min-h-[44px] rounded-xl bg-blue-600 text-white border-2 border-slate-900 text-sm font-bold hover:bg-blue-700 cursor-pointer whitespace-nowrap"
+                    className="px-5 py-3 min-h-[44px] rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 cursor-pointer whitespace-nowrap shadow-sm"
                   >
                     Play Again
                   </button>
                   <button
                     type="button"
                     onClick={onRequestCustomGame}
-                    className="px-5 py-3 min-h-[44px] rounded-xl bg-red-500 text-white border-2 border-slate-900 text-sm font-bold hover:bg-red-600 cursor-pointer whitespace-nowrap"
+                    className="px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white text-sm font-semibold hover:brightness-105 cursor-pointer whitespace-nowrap shadow-sm"
                   >
                     Order Real 3D Print
                   </button>
@@ -654,12 +654,12 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
         </div>
 
         {/* Right Side Tactile Controls & Custom Game CTA */}
-        <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-5 bg-amber-50">
+        <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-5 bg-slate-50/70">
           <div className="space-y-4">
             <div>
               <h4 className="text-base font-extrabold text-slate-900 mb-1">Tap Controls</h4>
-              <p className="text-xs text-slate-700 leading-relaxed">
-                Click right on the track or use these chunky maker buttons to launch marbles and
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Click right on the track or use these tactile studio buttons to launch marbles and
                 boost the gears.
               </p>
             </div>
@@ -669,7 +669,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                 type="button"
                 disabled={gameState !== 'PLAYING'}
                 onClick={() => spawnMarble('topBridge')}
-                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-red-500 text-white font-bold text-sm border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] hover:bg-red-600 active:translate-y-0.5 disabled:opacity-45 transition-all cursor-pointer"
+                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-rose-600 to-red-500 text-white font-semibold text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
               >
                 Drop New Marble
               </button>
@@ -678,7 +678,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                 type="button"
                 disabled={gameState !== 'PLAYING'}
                 onClick={crankGear}
-                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-amber-400 text-slate-950 font-bold text-sm border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] hover:bg-amber-300 active:translate-y-0.5 disabled:opacity-45 transition-all cursor-pointer"
+                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
               >
                 Crank Yellow Gear ({gearSpeed > 1 ? 'Turbo!' : '1x Speed'})
               </button>
@@ -688,7 +688,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   type="button"
                   disabled={gameState !== 'PLAYING'}
                   onClick={() => triggerBumper(0)}
-                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-blue-600 text-white font-bold text-xs border-2 border-slate-900 shadow-[2px_2px_0px_#0F172A] hover:bg-blue-700 active:translate-y-0.5 disabled:opacity-45 transition-all cursor-pointer"
+                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
                 >
                   Tap Top Bumper
                 </button>
@@ -696,7 +696,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   type="button"
                   disabled={gameState !== 'PLAYING'}
                   onClick={() => triggerBumper(1)}
-                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs border-2 border-slate-900 shadow-[2px_2px_0px_#0F172A] hover:bg-emerald-400 active:translate-y-0.5 disabled:opacity-45 transition-all cursor-pointer"
+                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-emerald-600 text-white font-semibold text-xs shadow-sm hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
                 >
                   Tap Mid Bumper
                 </button>
@@ -710,7 +710,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   onClick={() =>
                     setGameState((s) => (s === 'PLAYING' ? 'PAUSED' : 'PLAYING'))
                   }
-                  className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border-2 border-slate-900 bg-white text-xs font-bold text-slate-900 hover:bg-slate-100 cursor-pointer"
+                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer shadow-xs"
                 >
                   {gameState === 'PLAYING' ? (
                     <>
@@ -725,7 +725,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                 <button
                   type="button"
                   onClick={() => startGame(mode)}
-                  className="flex-1 min-h-[44px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border-2 border-slate-900 bg-white text-xs font-bold text-slate-900 hover:bg-slate-100 cursor-pointer"
+                  className="flex-1 min-h-[42px] inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 cursor-pointer shadow-xs"
                 >
                   <RotateCcw className="w-3.5 h-3.5" /> Reset
                 </button>
@@ -734,8 +734,8 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
           </div>
 
           {/* Custom Game Callout */}
-          <div className="rounded-xl bg-slate-900 text-white p-4 space-y-2.5 border-2 border-slate-900">
-            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
+          <div className="rounded-2xl bg-[#0B1120] text-white p-4 space-y-2.5 border border-slate-800 shadow-md">
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold">
               <Sparkles className="w-4 h-4 shrink-0" />
               <span>Custom 3D Printed Edition</span>
             </div>
@@ -745,7 +745,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
             <button
               type="button"
               onClick={onRequestCustomGame}
-              className="w-full py-3 px-4 min-h-[44px] rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs hover:bg-amber-300 transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 min-h-[42px] rounded-xl bg-amber-400 text-slate-950 font-bold text-xs hover:bg-amber-300 transition-colors cursor-pointer"
             >
               Get Your Custom Game — Click Here
             </button>

@@ -11,25 +11,25 @@ const STEPS = [
   {
     num: '01. Sketch & 3D CAD',
     desc: 'Leo starts on graph paper, then builds snap-fit joints, gear teeth, and plane wings inside 3D CAD software.',
-    bg: 'bg-sky-100',
-    accent: 'text-blue-700',
+    bg: 'bg-indigo-50/70 border-indigo-200/80',
+    accent: 'text-indigo-700',
   },
   {
     num: '02. Color & Slicer Prep',
     desc: 'Models are split by color—toy red tracks, yellow gears, cobalt wings—and sliced into hundreds of 0.2mm layers.',
-    bg: 'bg-rose-100',
-    accent: 'text-red-600',
+    bg: 'bg-rose-50/70 border-rose-200/80',
+    accent: 'text-rose-700',
   },
   {
     num: '03. Layer-by-Layer Printing',
     desc: 'Plant-based PLA filament melts at 210°C and builds each creation from the heated bed upward.',
-    bg: 'bg-amber-100',
-    accent: 'text-amber-800',
+    bg: 'bg-amber-50/70 border-amber-200/80',
+    accent: 'text-amber-700',
   },
   {
     num: '04. Kid Playtest & Tune',
     desc: 'Every marble track gets 20+ test drops and every glider plane is test-thrown before packing.',
-    bg: 'bg-emerald-100',
+    bg: 'bg-emerald-50/70 border-emerald-200/80',
     accent: 'text-emerald-700',
   },
 ];
@@ -39,17 +39,17 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
   onOpenCustomOrder,
 }) => {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-16 space-y-10 sm:space-y-14">
-      {/* Colorful Header Banner */}
-      <div className="rounded-2xl border-2 border-slate-900 bg-gradient-to-r from-emerald-100 via-sky-100 to-amber-100 p-6 sm:p-8 shadow-[5px_5px_0px_#0F172A] flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-14">
+      {/* Studio Header Banner */}
+      <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-emerald-50/80 via-white to-indigo-50/70 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-bold text-emerald-700">
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
             Workshop Timelapses · CAD &amp; Slicing Reels
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
             Behind the Scenes in Leo&apos;s Print Lab
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Hit play, scrub the timeline, or switch to 2x speed to see how flat filament spools turn
             into working marble runs, glider planes, and Voronoi sculptures.
           </p>
@@ -58,7 +58,7 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('products')}
-          className="w-full md:w-auto px-5 py-3 min-h-[48px] rounded-xl bg-blue-600 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-sm font-bold hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
         >
           See Finished Products
         </button>
@@ -71,10 +71,10 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
         ))}
       </section>
 
-      {/* 4-Step Color-Coded Maker Process */}
-      <section className="rounded-2xl border-2 border-slate-900 bg-white shadow-[5px_5px_0px_#2563EB] p-6 sm:p-8 space-y-6">
+      {/* 4-Step Studio Maker Process */}
+      <section className="rounded-3xl border border-slate-200/90 bg-white shadow-sm p-6 sm:p-8 space-y-6">
         <div>
-          <p className="text-xs font-bold text-blue-600 mb-1">From Idea to Toy Shelf</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">From Idea to Toy Shelf</p>
           <h2 className="text-2xl font-extrabold text-slate-900">How Every Custom Print Is Made</h2>
         </div>
 
@@ -82,29 +82,29 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
           {STEPS.map((step) => (
             <div
               key={step.num}
-              className={`rounded-xl border-2 border-slate-900 ${step.bg} p-4 sm:p-5 space-y-2`}
+              className={`rounded-2xl border ${step.bg} p-5 space-y-2`}
             >
               <h3 className={`text-base font-extrabold ${step.accent}`}>{step.num}</h3>
-              <p className="text-sm text-slate-800 leading-relaxed">{step.desc}</p>
+              <p className="text-sm text-slate-700 leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* CTA Banner */}
-      <div className="rounded-2xl bg-amber-400 border-2 border-slate-900 shadow-[6px_6px_0px_#0F172A] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-        <div className="space-y-1 max-w-xl">
-          <h3 className="text-2xl font-extrabold text-slate-950">
+      {/* Classy Dark & Gold CTA Banner */}
+      <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-slate-800 shadow-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="space-y-1.5 max-w-xl">
+          <h3 className="text-2xl font-extrabold text-white">
             Have a Cool Plane or Game Idea?
           </h3>
-          <p className="text-sm font-semibold text-slate-900">
+          <p className="text-sm font-medium text-slate-300">
             Send your sketch or favorite colors and Leo will slice a custom 3D model just for you.
           </p>
         </div>
         <button
           type="button"
           onClick={onOpenCustomOrder}
-          className="w-full sm:w-auto px-6 py-3.5 min-h-[48px] rounded-xl bg-red-500 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-sm font-extrabold hover:bg-red-600 transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full sm:w-auto px-6 py-3.5 min-h-[48px] rounded-xl bg-amber-400 text-slate-950 shadow-md text-sm font-bold hover:bg-amber-300 transition-colors cursor-pointer whitespace-nowrap"
         >
           Request a Custom Build
         </button>

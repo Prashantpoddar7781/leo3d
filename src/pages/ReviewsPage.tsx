@@ -7,10 +7,10 @@ interface ReviewsPageProps {
 }
 
 const REVIEW_THEMES = [
-  { bg: 'bg-sky-50', shadow: 'shadow-[4px_4px_0px_#2563EB]' },
-  { bg: 'bg-amber-50', shadow: 'shadow-[4px_4px_0px_#F59E0B]' },
-  { bg: 'bg-emerald-50', shadow: 'shadow-[4px_4px_0px_#10B981]' },
-  { bg: 'bg-rose-50', shadow: 'shadow-[4px_4px_0px_#EF4444]' },
+  { bg: 'bg-white border-indigo-200/80', accent: 'bg-indigo-500' },
+  { bg: 'bg-white border-amber-200/80', accent: 'bg-amber-500' },
+  { bg: 'bg-white border-emerald-200/80', accent: 'bg-emerald-500' },
+  { bg: 'bg-white border-rose-200/80', accent: 'bg-rose-500' },
 ];
 
 export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) => {
@@ -46,17 +46,17 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-16 space-y-10 sm:space-y-12">
-      {/* Colorful Header Banner */}
-      <div className="rounded-2xl border-2 border-slate-900 bg-gradient-to-r from-amber-100 via-rose-100 to-sky-100 p-6 sm:p-8 shadow-[5px_5px_0px_#0F172A] flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-12">
+      {/* Studio Header Banner */}
+      <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-amber-50/80 via-white to-indigo-50/70 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-bold text-amber-800">
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
             5.0 / 5 Average · Verified Kids, Parents &amp; Teachers
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
             What Families &amp; Young Makers Say
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Real feedback from parents, birthday shoppers, classrooms, and kids who own one of
             Leo&apos;s custom 3D-printed creations.
           </p>
@@ -65,7 +65,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
         <button
           type="button"
           onClick={onOpenCustomOrder}
-          className="w-full md:w-auto px-5 py-3 min-h-[48px] rounded-xl bg-blue-600 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-sm font-bold hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
         >
           Order Your Custom Print
         </button>
@@ -79,31 +79,34 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
             return (
               <article
                 key={rev.id}
-                className={`rounded-2xl border-2 border-slate-900 ${theme.bg} ${theme.shadow} p-5 sm:p-6 flex flex-col justify-between gap-4`}
+                className={`rounded-2xl border ${theme.bg} shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col justify-between`}
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1 text-amber-500">
-                      {Array.from({ length: rev.rating }).map((_, starIdx) => (
-                        <Star key={starIdx} className="w-4 h-4 fill-current" />
-                      ))}
+                <div className={`h-1 w-full ${theme.accent}`} />
+                <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1 text-amber-500">
+                        {Array.from({ length: rev.rating }).map((_, starIdx) => (
+                          <Star key={starIdx} className="w-4 h-4 fill-current" />
+                        ))}
+                      </div>
+                      <span className="text-xs font-semibold text-slate-500 tabular-nums">
+                        {rev.rating}.0 / 5
+                      </span>
                     </div>
-                    <span className="text-xs font-bold text-slate-700 tabular-nums">
-                      {rev.rating}.0 / 5
-                    </span>
+
+                    <p className="text-sm text-slate-700 font-medium leading-relaxed">
+                      &ldquo;{rev.quote}&rdquo;
+                    </p>
                   </div>
 
-                  <p className="text-sm text-slate-800 font-medium leading-relaxed">
-                    &ldquo;{rev.quote}&rdquo;
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-900/15 space-y-0.5">
-                  <p className="text-sm font-extrabold text-slate-900">{rev.authorName}</p>
-                  <p className="text-xs font-medium text-slate-600">
-                    {rev.role} · {rev.date}
-                  </p>
-                  <p className="text-xs font-bold text-blue-700 pt-0.5">{rev.productBought}</p>
+                  <div className="pt-3 border-t border-slate-100 space-y-0.5">
+                    <p className="text-sm font-extrabold text-slate-900">{rev.authorName}</p>
+                    <p className="text-xs font-medium text-slate-500">
+                      {rev.role} · {rev.date}
+                    </p>
+                    <p className="text-xs font-semibold text-indigo-600 pt-0.5">{rev.productBought}</p>
+                  </div>
                 </div>
               </article>
             );
@@ -111,36 +114,36 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
         </div>
 
         {/* Interactive Leave a Review Card */}
-        <aside className="lg:col-span-4 rounded-2xl border-2 border-slate-900 bg-amber-100 shadow-[5px_5px_0px_#0F172A] p-5 sm:p-6 space-y-4">
+        <aside className="lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white shadow-sm p-5 sm:p-6 space-y-4">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">Leave a Note for Leo</h2>
-            <p className="text-xs font-medium text-slate-700 mt-1">
+            <p className="text-xs font-medium text-slate-500 mt-1">
               Got a 3D print or played the Marble Run game? Share what you thought!
             </p>
           </div>
 
           {justPosted && (
-            <div className="p-3 rounded-xl bg-emerald-200 border-2 border-slate-900 text-slate-950 text-xs font-bold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
               <span>Thanks! Your review is live on the wall.</span>
             </div>
           )}
 
           <form onSubmit={handlePostReview} className="space-y-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">Your Name</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Samira K."
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Who You Are (Age / Parent / Teacher)
               </label>
               <input
@@ -148,18 +151,18 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
                 placeholder="e.g. Age 10 · Plane Fan"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">
+              <label className="block text-xs font-semibold text-slate-700 mb-1">
                 Favorite Creation
               </label>
               <select
                 value={productBought}
                 onChange={(e) => setProductBought(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               >
                 {PRODUCTS.map((p) => (
                   <option key={p.id} value={p.title}>
@@ -170,7 +173,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
             </div>
 
             <div>
-              <span className="block text-xs font-bold text-slate-800 mb-1.5">Rating</span>
+              <span className="block text-xs font-semibold text-slate-700 mb-1.5">Rating</span>
               <div className="flex items-center gap-1.5">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -178,7 +181,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
                     type="button"
                     onClick={() => setRating(star)}
                     aria-label={`Rate ${star} stars`}
-                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg bg-white border-2 border-slate-900 cursor-pointer"
+                    className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-300 transition-colors cursor-pointer"
                   >
                     <Star
                       className={`w-5 h-5 ${
@@ -191,20 +194,20 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-800 mb-1">Your Review</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1">Your Review</label>
               <textarea
                 rows={3}
                 required
                 placeholder="What did you love most?"
                 value={quote}
                 onChange={(e) => setQuote(e.target.value)}
-                className="w-full rounded-xl border-2 border-slate-900 bg-white px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-red-500 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-sm font-extrabold hover:bg-red-600 transition-colors cursor-pointer"
+              className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white shadow-md shadow-rose-600/20 text-sm font-semibold hover:brightness-105 transition-all cursor-pointer"
             >
               Post Review
             </button>

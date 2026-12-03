@@ -9,17 +9,17 @@ interface ProductsPageProps {
 }
 
 const CATEGORIES: Array<{ id: ProductCategory; label: string; activeBg: string }> = [
-  { id: 'all', label: 'All Creations', activeBg: 'bg-blue-600 text-white' },
-  { id: 'games', label: 'Games & Puzzles', activeBg: 'bg-red-500 text-white' },
-  { id: 'planes', label: 'Planes & Flyers', activeBg: 'bg-amber-400 text-slate-950' },
-  { id: 'sculptures', label: 'Sculptures & Art', activeBg: 'bg-emerald-500 text-slate-950' },
+  { id: 'all', label: 'All Creations', activeBg: 'bg-slate-900 text-white border-slate-900' },
+  { id: 'games', label: 'Games & Puzzles', activeBg: 'bg-rose-600 text-white border-rose-600' },
+  { id: 'planes', label: 'Planes & Flyers', activeBg: 'bg-indigo-600 text-white border-indigo-600' },
+  { id: 'sculptures', label: 'Sculptures & Art', activeBg: 'bg-emerald-600 text-white border-emerald-600' },
 ];
 
 const CARD_ACCENTS = [
-  { strip: 'bg-red-500', shadow: 'shadow-[5px_5px_0px_#EF4444]' },
-  { strip: 'bg-blue-600', shadow: 'shadow-[5px_5px_0px_#2563EB]' },
-  { strip: 'bg-amber-400', shadow: 'shadow-[5px_5px_0px_#F59E0B]' },
-  { strip: 'bg-emerald-500', shadow: 'shadow-[5px_5px_0px_#10B981]' },
+  { strip: 'bg-gradient-to-r from-rose-500 to-amber-500', shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-950/10' },
+  { strip: 'bg-gradient-to-r from-indigo-600 to-sky-500', shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-950/10' },
+  { strip: 'bg-gradient-to-r from-amber-500 to-orange-500', shadow: 'shadow-sm hover:shadow-xl hover:shadow-amber-950/10' },
+  { strip: 'bg-gradient-to-r from-emerald-500 to-teal-500', shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-950/10' },
 ];
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({
@@ -33,17 +33,17 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
     filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-16 space-y-10 sm:space-y-14">
-      {/* Colorful Page Header Banner */}
-      <div className="rounded-2xl border-2 border-slate-900 bg-gradient-to-r from-amber-100 via-sky-100 to-rose-100 p-6 sm:p-8 shadow-[5px_5px_0px_#0F172A] flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-14">
+      {/* Studio Page Header Banner */}
+      <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-indigo-50/80 via-white to-amber-50/70 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-bold text-blue-700">
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">
             3D Models &amp; Playable Toys · Custom Printed to Order
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
             Planes, Sculptures &amp; Interactive Games
           </h1>
-          <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Browse Leo&apos;s favorite 3D-printed models below, swap filament colors on the planes
             and puzzles, or tap and play his live digital Marble Run game!
           </p>
@@ -52,7 +52,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         <button
           type="button"
           onClick={() => onOpenCustomOrder()}
-          className="w-full md:w-auto px-5 py-3 min-h-[48px] rounded-xl bg-red-500 text-white text-sm font-bold border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] hover:bg-red-600 transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 text-white text-sm font-semibold shadow-md shadow-rose-600/20 hover:shadow-lg hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
         >
           Request Any Custom 3D Idea
         </button>
@@ -79,10 +79,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => setFilter(cat.id)}
-                className={`px-3.5 py-2.5 min-h-[44px] rounded-xl text-xs font-bold border-2 border-slate-900 transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap ${
                   filter === cat.id
-                    ? `${cat.activeBg} shadow-[3px_3px_0px_#0F172A]`
-                    : 'bg-white text-slate-700 hover:bg-slate-100'
+                    ? `${cat.activeBg} shadow-sm`
+                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
                 }`}
               >
                 {cat.label}
@@ -99,12 +99,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             return (
               <article
                 key={product.id}
-                className={`group rounded-2xl border-2 border-slate-900 ${accent.shadow} bg-white overflow-hidden flex flex-col`}
+                className={`group rounded-2xl border border-slate-200/90 ${accent.shadow} bg-white overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300`}
               >
-                <div className={`h-2 w-full ${accent.strip}`} />
+                <div className={`h-1 w-full ${accent.strip}`} />
                 <div
                   onClick={() => onSelectProduct(product)}
-                  className="aspect-[4/3] overflow-hidden cursor-pointer border-b-2 border-slate-900"
+                  className="aspect-[4/3] overflow-hidden cursor-pointer border-b border-slate-100"
                 >
                   <ProductVisual product={product} selectedColorId={activeColorId} />
                 </div>
@@ -116,7 +116,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </p>
                     <h3
                       onClick={() => onSelectProduct(product)}
-                      className="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors cursor-pointer"
+                      className="text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors cursor-pointer"
                     >
                       {product.title}
                     </h3>
@@ -128,7 +128,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   {/* Quick Color Swatch Tester for SVG Models */}
                   {!product.imageUrl && (
                     <div className="flex items-center gap-2.5 py-1">
-                      <span className="text-xs font-semibold text-slate-600 mr-1">Try color:</span>
+                      <span className="text-xs font-semibold text-slate-500 mr-1">Try color:</span>
                       {FILAMENT_COLORS.slice(0, 4).map((c) => (
                         <button
                           key={c.id}
@@ -137,10 +137,10 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                             setCardColors((prev) => ({ ...prev, [product.id]: c.id }))
                           }
                           aria-label={`Preview ${product.title} in ${c.name}`}
-                          className={`w-7 h-7 rounded-full border-2 transition-transform cursor-pointer ${
+                          className={`w-7 h-7 rounded-full border-2 transition-all cursor-pointer ${
                             activeColorId === c.id
-                              ? 'border-slate-900 scale-115 shadow-sm'
-                              : 'border-slate-300 hover:scale-105'
+                              ? 'border-slate-900 ring-2 ring-slate-900/20 scale-110 shadow-sm'
+                              : 'border-white ring-1 ring-slate-200 hover:scale-105'
                           }`}
                           style={{ backgroundColor: c.hex }}
                         />
@@ -148,7 +148,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-200">
+                  <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
                     <span className="text-xl font-extrabold text-slate-900 tabular-nums">
                       {product.priceLabel}
                     </span>
@@ -156,14 +156,14 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="px-3.5 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-900 bg-slate-50 text-xs font-bold text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer whitespace-nowrap"
+                        className="px-3.5 py-2 min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 hover:border-slate-300 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Details
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenCustomOrder(product.title, activeColorId)}
-                        className="px-3.5 py-2.5 min-h-[44px] rounded-xl border-2 border-slate-900 bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+                        className="px-3.5 py-2 min-h-[40px] rounded-xl bg-indigo-600 text-white text-xs font-semibold shadow-sm hover:bg-indigo-700 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Order Custom
                       </button>

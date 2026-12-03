@@ -15,11 +15,11 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { CustomOrderModal } from './components/CustomOrderModal';
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; activeColor: string }> = [
-  { id: 'home', label: 'Home', activeColor: 'text-blue-600 border-blue-600' },
-  { id: 'products', label: 'Products', activeColor: 'text-red-600 border-red-500' },
-  { id: 'behind-the-scenes', label: 'Making Of', activeColor: 'text-emerald-700 border-emerald-500' },
-  { id: 'about', label: 'About Leo', activeColor: 'text-amber-700 border-amber-500' },
-  { id: 'reviews', label: 'Reviews', activeColor: 'text-indigo-600 border-indigo-600' },
+  { id: 'home', label: 'Home', activeColor: 'text-indigo-600 bg-indigo-50/90' },
+  { id: 'products', label: 'Products', activeColor: 'text-rose-600 bg-rose-50/90' },
+  { id: 'behind-the-scenes', label: 'Making Of', activeColor: 'text-emerald-700 bg-emerald-50/90' },
+  { id: 'about', label: 'About Leo', activeColor: 'text-amber-700 bg-amber-50/90' },
+  { id: 'reviews', label: 'Reviews', activeColor: 'text-sky-700 bg-sky-50/90' },
 ];
 
 export default function App() {
@@ -44,29 +44,25 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFDF5] text-slate-900 overflow-x-hidden">
-      {/* Crisp 3-Zone Top Bar with Toy-Block Bottom Border */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-slate-900">
-        {/* Top Multi-Color Toy Accent Strip */}
-        <div className="h-1.5 w-full grid grid-cols-4">
-          <div className="bg-red-500" />
-          <div className="bg-amber-400" />
-          <div className="bg-blue-600" />
-          <div className="bg-emerald-500" />
-        </div>
+    <div className="min-h-screen flex flex-col bg-[#FAF9F6] text-slate-900 overflow-x-hidden">
+      {/* Sleek Studio Top Bar */}
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-[0_1px_12px_-4px_rgba(15,23,42,0.06)]">
+        {/* Subtle Vibrant Studio Accent Hairline */}
+        <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-amber-400 to-rose-500" />
 
-        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-15 flex items-center justify-between gap-2 sm:gap-8">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Single-line Brand Wordmark */}
           <button
             type="button"
             onClick={() => navigateTo('home')}
-            className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
           >
+            <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-amber-400 shrink-0" />
             Leo&apos;s 3D Lab
           </button>
 
           {/* Zone 2: 5 Single-Line Text Navigation Links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <nav className="hidden md:flex items-center gap-1.5 text-sm font-semibold text-slate-600">
             {NAV_ITEMS.map((item) => {
               const isActive = activePage === item.id;
               return (
@@ -74,10 +70,10 @@ export default function App() {
                   key={item.id}
                   type="button"
                   onClick={() => navigateTo(item.id)}
-                  className={`py-1.5 whitespace-nowrap shrink-0 transition-colors cursor-pointer border-b-2 ${
+                  className={`px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
                       ? item.activeColor
-                      : 'border-transparent hover:text-slate-900 hover:border-slate-300'
+                      : 'hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
                   {item.label}
@@ -91,7 +87,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => openCustomOrder()}
-              className="px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold text-slate-950 bg-amber-400 border-2 border-slate-900 rounded-xl shadow-[2px_2px_0px_#0F172A] hover:bg-amber-300 active:translate-y-0.5 transition-all whitespace-nowrap shrink-0 cursor-pointer min-h-[42px]"
+              className="px-3.5 sm:px-5 py-2 text-xs sm:text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-blue-600 rounded-full shadow-sm hover:shadow-md hover:from-indigo-700 hover:to-blue-700 active:scale-[0.98] transition-all whitespace-nowrap shrink-0 cursor-pointer min-h-[40px]"
             >
               Order Custom 3D
             </button>
@@ -100,7 +96,7 @@ export default function App() {
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Toggle navigation menu"
-              className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border-2 border-slate-900 bg-sky-100 text-slate-900 hover:bg-sky-200 cursor-pointer"
+              className="md:hidden min-w-[42px] min-h-[42px] flex items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-800 hover:bg-slate-100 cursor-pointer transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -109,16 +105,16 @@ export default function App() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <nav className="md:hidden border-t-2 border-slate-900 bg-white px-4 py-3 grid grid-cols-1 gap-2">
+          <nav className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 grid grid-cols-1 gap-1.5">
             {NAV_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => navigateTo(item.id)}
-                className={`text-left px-4 py-3 rounded-xl text-sm font-bold border-2 transition-colors cursor-pointer min-h-[44px] ${
+                className={`text-left px-4 py-3 rounded-xl text-sm font-semibold transition-colors cursor-pointer min-h-[44px] ${
                   activePage === item.id
-                    ? 'bg-blue-600 text-white border-slate-900 shadow-[2px_2px_0px_#0F172A]'
-                    : 'bg-slate-50 text-slate-800 border-slate-200 hover:border-slate-900'
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-50/80 text-slate-800 hover:bg-slate-100'
                 }`}
               >
                 {item.label}
@@ -160,11 +156,12 @@ export default function App() {
         )}
       </main>
 
-      {/* Colorful Maker Footer */}
-      <footer className="border-t-2 border-slate-900 bg-slate-900 text-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-slate-300">
-          <div className="space-y-1">
-            <p className="font-display text-base font-extrabold text-amber-400">
+      {/* Refined Studio Footer */}
+      <footer className="border-t border-slate-800 bg-[#0B1120] text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-slate-400">
+          <div className="space-y-1.5">
+            <p className="font-display text-base font-extrabold text-white flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
               Leo&apos;s 3D Lab
             </p>
             <p>Designed &amp; 3D printed in plant-safe PLA by a 14-year-old maker.</p>
@@ -175,7 +172,7 @@ export default function App() {
                 key={item.id}
                 type="button"
                 onClick={() => navigateTo(item.id)}
-                className="text-slate-200 hover:text-amber-300 font-semibold transition-colors cursor-pointer whitespace-nowrap py-1"
+                className="text-slate-300 hover:text-amber-300 font-medium transition-colors cursor-pointer whitespace-nowrap py-1"
               >
                 {item.label}
               </button>

@@ -40,20 +40,20 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4"
+      className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="product-detail-title"
-        className="bg-white rounded-t-2xl sm:rounded-2xl border-2 border-slate-900 shadow-[6px_6px_0px_#F59E0B] max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden"
+        className="bg-white rounded-t-3xl sm:rounded-3xl border border-slate-200 shadow-2xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Pinned Mobile-Safe Header */}
-        <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-3.5 border-b-2 border-slate-900 bg-amber-50">
+        <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-100 bg-slate-50/70">
           <div className="min-w-0">
-            <p className="text-xs font-bold text-blue-600 truncate">
+            <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 truncate">
               {product.categoryLabel} · {product.ageRange}
             </p>
             <h3
@@ -67,7 +67,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close product details"
-            className="min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-xl border-2 border-slate-900 bg-rose-100 text-slate-900 hover:bg-rose-200 transition-colors cursor-pointer"
+            className="min-w-[40px] min-h-[40px] shrink-0 flex items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -75,38 +75,38 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2">
-          <div className="aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-sky-50 border-b-2 md:border-b-0 md:border-r-2 border-slate-900">
+          <div className="aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
             <ProductVisual product={product} selectedColorId={selectedColorId} />
           </div>
 
           <div className="p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div>
-              <p className="text-sm text-slate-700 leading-relaxed mb-4">
+              <p className="text-sm text-slate-600 leading-relaxed mb-4">
                 {product.shortDescription}
               </p>
 
-              <div className="p-3.5 rounded-xl bg-amber-100 border-2 border-slate-900 mb-4">
-                <p className="text-xs font-extrabold text-slate-900 mb-1">Maker&apos;s Note</p>
-                <p className="text-xs font-medium text-slate-800 leading-relaxed">
+              <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 mb-4">
+                <p className="text-xs font-bold text-amber-900 mb-1">Maker&apos;s Note</p>
+                <p className="text-xs font-medium text-amber-950/80 leading-relaxed">
                   {product.story}
                 </p>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-700 mb-4 tabular-nums">
-                <div className="p-2.5 rounded-xl border-2 border-slate-900 bg-sky-100">
-                  <span className="block text-slate-600 font-semibold">Print Time</span>
-                  <span className="font-extrabold text-slate-900">{product.printTime}</span>
+                <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <span className="block text-slate-500 font-medium">Print Time</span>
+                  <span className="font-bold text-slate-900">{product.printTime}</span>
                 </div>
-                <div className="p-2.5 rounded-xl border-2 border-slate-900 bg-emerald-100">
-                  <span className="block text-slate-600 font-semibold">Build</span>
-                  <span className="font-extrabold text-slate-900">{product.partsCount}</span>
+                <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
+                  <span className="block text-slate-500 font-medium">Build</span>
+                  <span className="font-bold text-slate-900">{product.partsCount}</span>
                 </div>
               </div>
 
               <div>
-                <p className="text-xs font-bold text-slate-900 mb-2">
+                <p className="text-xs font-semibold text-slate-700 mb-2">
                   Preview Filament Color:{' '}
-                  <span className="text-blue-600">{activeColor.name}</span>
+                  <span className="text-indigo-600 font-bold">{activeColor.name}</span>
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
                   {FILAMENT_COLORS.map((color) => {
@@ -117,10 +117,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                         type="button"
                         onClick={() => setSelectedColorId(color.id)}
                         aria-label={`Select ${color.name}`}
-                        className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-transform cursor-pointer ${
+                        className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all cursor-pointer ${
                           active
-                            ? 'border-slate-900 scale-105 shadow-sm'
-                            : 'border-slate-300 hover:scale-105'
+                            ? 'border-slate-900 ring-2 ring-slate-900/20 scale-105 shadow-sm'
+                            : 'border-white ring-1 ring-slate-200 hover:scale-105'
                         }`}
                         style={{ backgroundColor: color.hex }}
                       >
@@ -132,9 +132,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 pt-4 border-t-2 border-slate-200">
+            <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-100">
               <div>
-                <span className="text-xs font-semibold text-slate-500 block">
+                <span className="text-xs font-medium text-slate-500 block">
                   Suggested Gift Price
                 </span>
                 <span className="text-2xl font-extrabold text-slate-900 tabular-nums">
@@ -144,7 +144,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               <button
                 type="button"
                 onClick={() => onOrderProduct(product.title, selectedColorId)}
-                className="px-5 py-3 min-h-[46px] rounded-xl bg-blue-600 text-white border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A] text-sm font-bold hover:bg-blue-700 transition-colors cursor-pointer whitespace-nowrap"
+                className="px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
               >
                 Order Custom Print
               </button>
