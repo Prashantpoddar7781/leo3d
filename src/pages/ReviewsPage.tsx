@@ -46,15 +46,18 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-12">
-      {/* Studio Header Banner */}
-      <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-amber-50/80 via-white to-indigo-50/70 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-10 pb-16 sm:pb-20 space-y-10 sm:space-y-12">
+      {/* Vibrant Studio Header Banner */}
+      <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-rose-50/70 to-indigo-50/85 p-5 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-amber-700">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">
             5.0 / 5 Average · Verified Kids, Parents &amp; Teachers
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
-            What Families &amp; Young Makers Say
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
+            What Families &amp;{' '}
+            <span className="bg-gradient-to-r from-amber-600 via-rose-600 to-indigo-600 bg-clip-text text-transparent">
+              Young Makers Say
+            </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Real feedback from parents, birthday shoppers, classrooms, and kids who own one of
@@ -65,7 +68,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
         <button
           type="button"
           onClick={onOpenCustomOrder}
-          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
+          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
         >
           Order Your Custom Print
         </button>
@@ -114,7 +117,9 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
         </div>
 
         {/* Interactive Leave a Review Card */}
-        <aside className="lg:col-span-4 rounded-3xl border border-slate-200/90 bg-white shadow-sm p-5 sm:p-6 space-y-4">
+        <aside className="lg:col-span-4 rounded-3xl border border-indigo-200/80 bg-gradient-to-b from-indigo-50/50 via-white to-amber-50/40 shadow-sm overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-rose-500 to-amber-500" />
+          <div className="p-5 sm:p-6 space-y-4">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">Leave a Note for Leo</h2>
             <p className="text-xs font-medium text-slate-500 mt-1">
@@ -212,6 +217,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
               Post Review
             </button>
           </form>
+          </div>
         </aside>
       </div>
     </div>

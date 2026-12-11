@@ -11,25 +11,29 @@ const STEPS = [
   {
     num: '01. Sketch & 3D CAD',
     desc: 'Leo starts on graph paper, then builds snap-fit joints, gear teeth, and plane wings inside 3D CAD software.',
-    bg: 'bg-indigo-50/70 border-indigo-200/80',
+    bg: 'bg-gradient-to-br from-indigo-50/85 via-white to-sky-50/70 border-indigo-200/90',
+    strip: 'bg-gradient-to-r from-indigo-600 to-sky-400',
     accent: 'text-indigo-700',
   },
   {
     num: '02. Color & Slicer Prep',
     desc: 'Models are split by color—toy red tracks, yellow gears, cobalt wings—and sliced into hundreds of 0.2mm layers.',
-    bg: 'bg-rose-50/70 border-rose-200/80',
+    bg: 'bg-gradient-to-br from-rose-50/85 via-white to-pink-50/70 border-rose-200/90',
+    strip: 'bg-gradient-to-r from-rose-500 to-pink-400',
     accent: 'text-rose-700',
   },
   {
     num: '03. Layer-by-Layer Printing',
     desc: 'Plant-based PLA filament melts at 210°C and builds each creation from the heated bed upward.',
-    bg: 'bg-amber-50/70 border-amber-200/80',
+    bg: 'bg-gradient-to-br from-amber-50/85 via-white to-orange-50/70 border-amber-200/90',
+    strip: 'bg-gradient-to-r from-amber-500 to-orange-400',
     accent: 'text-amber-700',
   },
   {
     num: '04. Kid Playtest & Tune',
     desc: 'Every marble track gets 20+ test drops and every glider plane is test-thrown before packing.',
-    bg: 'bg-emerald-50/70 border-emerald-200/80',
+    bg: 'bg-gradient-to-br from-emerald-50/85 via-white to-teal-50/70 border-emerald-200/90',
+    strip: 'bg-gradient-to-r from-emerald-500 to-teal-400',
     accent: 'text-emerald-700',
   },
 ];
@@ -39,15 +43,18 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
   onOpenCustomOrder,
 }) => {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 pb-20 space-y-10 sm:space-y-14">
-      {/* Studio Header Banner */}
-      <div className="rounded-3xl border border-slate-200/80 bg-gradient-to-r from-emerald-50/80 via-white to-indigo-50/70 p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-10 pb-16 sm:pb-20 space-y-10 sm:space-y-14">
+      {/* Vibrant Studio Header Banner */}
+      <div className="rounded-3xl border border-emerald-200/70 bg-gradient-to-r from-emerald-50/90 via-sky-50/70 to-indigo-50/85 p-5 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-end justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
             Workshop Timelapses · CAD &amp; Slicing Reels
           </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
-            Behind the Scenes in Leo&apos;s Print Lab
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
+            Behind the Scenes in{' '}
+            <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 bg-clip-text text-transparent">
+              Leo&apos;s Print Lab
+            </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Hit play, scrub the timeline, or switch to 2x speed to see how flat filament spools turn
@@ -58,7 +65,7 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('products')}
-          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
+          className="w-full md:w-auto px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
         >
           See Finished Products
         </button>
@@ -72,9 +79,11 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
       </section>
 
       {/* 4-Step Studio Maker Process */}
-      <section className="rounded-3xl border border-slate-200/90 bg-white shadow-sm p-6 sm:p-8 space-y-6">
+      <section className="rounded-3xl border border-indigo-200/70 bg-gradient-to-br from-white via-indigo-50/30 to-rose-50/30 shadow-sm p-5 sm:p-8 space-y-6">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">From Idea to Toy Shelf</p>
+          <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-indigo-600 mb-2">
+            From Idea to Toy Shelf
+          </span>
           <h2 className="text-2xl font-extrabold text-slate-900">How Every Custom Print Is Made</h2>
         </div>
 
@@ -82,10 +91,13 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
           {STEPS.map((step) => (
             <div
               key={step.num}
-              className={`rounded-2xl border ${step.bg} p-5 space-y-2`}
+              className={`rounded-2xl border ${step.bg} overflow-hidden shadow-xs`}
             >
-              <h3 className={`text-base font-extrabold ${step.accent}`}>{step.num}</h3>
-              <p className="text-sm text-slate-700 leading-relaxed">{step.desc}</p>
+              <div className={`h-1.5 w-full ${step.strip}`} />
+              <div className="p-4 sm:p-5 space-y-2">
+                <h3 className={`text-base font-extrabold ${step.accent}`}>{step.num}</h3>
+                <p className="text-sm text-slate-700 leading-relaxed">{step.desc}</p>
+              </div>
             </div>
           ))}
         </div>
