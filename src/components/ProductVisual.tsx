@@ -46,7 +46,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
   return (
     <div
-      className={`relative w-full h-full flex items-center justify-center bg-[#F1F5F9] overflow-hidden ${className}`}
+      className={`relative w-full h-full flex items-center justify-center bg-gradient-to-br from-indigo-50/80 via-slate-50 to-amber-50/70 overflow-hidden ${className}`}
     >
       {/* Subtle 3D print bed grid */}
       <svg

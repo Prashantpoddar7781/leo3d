@@ -43,21 +43,30 @@ const LAB_HIGHLIGHTS = [
 const CARD_THEMES = [
   {
     border: 'border-rose-200/90',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-500/10',
+    cardBg: 'bg-gradient-to-b from-white via-white to-rose-50/60',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-500/12',
     strip: 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500',
     badge: 'bg-rose-50 text-rose-700 border-rose-200/80',
+    priceBg: 'bg-rose-100/80 text-rose-800',
+    ctaText: 'text-rose-600',
   },
   {
     border: 'border-indigo-200/90',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-500/10',
+    cardBg: 'bg-gradient-to-b from-white via-white to-indigo-50/60',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-500/12',
     strip: 'bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400',
     badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+    priceBg: 'bg-indigo-100/80 text-indigo-800',
+    ctaText: 'text-indigo-600',
   },
   {
     border: 'border-emerald-200/90',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-500/10',
+    cardBg: 'bg-gradient-to-b from-white via-white to-emerald-50/60',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-500/12',
     strip: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400',
     badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+    priceBg: 'bg-emerald-100/80 text-emerald-800',
+    ctaText: 'text-emerald-700',
   },
 ];
 
@@ -276,36 +285,36 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5">
           {featuredProducts.map((product, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
             return (
               <article
                 key={product.id}
                 onClick={() => onSelectProduct(product)}
-                className={`group rounded-2xl border ${theme.border} ${theme.shadow} bg-white overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1 transition-all duration-300`}
+                className={`group rounded-2xl border ${theme.border} ${theme.shadow} ${theme.cardBg} overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1 transition-all duration-300`}
               >
                 <div className={`h-1.5 w-full ${theme.strip}`} />
-                <div className="aspect-[4/3] overflow-hidden border-b border-slate-100">
+                <div className="h-40 sm:h-44 overflow-hidden border-b border-slate-100/80">
                   <ProductVisual product={product} />
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-2 ${theme.badge}`}>
-                      {product.categoryLabel} · {product.printTime} · {product.ageRange}
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5 ${theme.badge}`}>
+                      {product.categoryLabel} · {product.printTime}
                     </span>
-                    <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
+                    <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
                       {product.title}
                     </h3>
-                    <p className="text-sm text-slate-600 mt-1.5 line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2 leading-relaxed">
                       {product.shortDescription}
                     </p>
                   </div>
-                  <div className="flex items-center justify-between pt-3 border-t border-slate-100">
-                    <span className="text-lg font-extrabold text-slate-900 tabular-nums">
+                  <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/60">
+                    <span className={`px-2.5 py-1 rounded-lg text-sm sm:text-base font-extrabold tabular-nums ${theme.priceBg}`}>
                       {product.priceLabel}
                     </span>
-                    <span className="text-xs font-semibold text-indigo-600 group-hover:translate-x-0.5 transition-transform">
+                    <span className={`text-xs font-bold ${theme.ctaText} group-hover:translate-x-0.5 transition-transform`}>
                       Customize &amp; View →
                     </span>
                   </div>

@@ -18,27 +18,35 @@ const CATEGORIES: Array<{ id: ProductCategory; label: string; activeBg: string }
 const CARD_ACCENTS = [
   {
     border: 'border-rose-200/90',
+    cardBg: 'bg-gradient-to-b from-white via-white to-rose-50/55',
     strip: 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-500/10',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-500/12',
     badge: 'bg-rose-50 text-rose-700 border-rose-200/80',
+    priceBg: 'bg-rose-100/80 text-rose-800',
   },
   {
     border: 'border-indigo-200/90',
+    cardBg: 'bg-gradient-to-b from-white via-white to-indigo-50/55',
     strip: 'bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-500/10',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-500/12',
     badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+    priceBg: 'bg-indigo-100/80 text-indigo-800',
   },
   {
     border: 'border-amber-200/90',
+    cardBg: 'bg-gradient-to-b from-white via-white to-amber-50/55',
     strip: 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-400',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-amber-500/10',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-amber-500/12',
     badge: 'bg-amber-50 text-amber-800 border-amber-200/80',
+    priceBg: 'bg-amber-100/80 text-amber-900',
   },
   {
     border: 'border-emerald-200/90',
+    cardBg: 'bg-gradient-to-b from-white via-white to-emerald-50/55',
     strip: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-sky-400',
-    shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-500/10',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-500/12',
     badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+    priceBg: 'bg-emerald-100/80 text-emerald-800',
   },
 ];
 
@@ -124,7 +132,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {visibleProducts.map((product, index) => {
             const activeColorId = cardColors[product.id] || product.defaultColorId;
             const accent = CARD_ACCENTS[index % CARD_ACCENTS.length];
@@ -132,36 +140,36 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             return (
               <article
                 key={product.id}
-                className={`group rounded-2xl border ${accent.border} ${accent.shadow} bg-white overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300`}
+                className={`group rounded-2xl border ${accent.border} ${accent.shadow} ${accent.cardBg} overflow-hidden flex flex-col hover:-translate-y-0.5 transition-all duration-300`}
               >
                 <div className={`h-1.5 w-full ${accent.strip}`} />
                 <div
                   onClick={() => onSelectProduct(product)}
-                  className="aspect-[16/10] sm:aspect-[4/3] overflow-hidden cursor-pointer border-b border-slate-100"
+                  className="h-40 sm:h-44 overflow-hidden cursor-pointer border-b border-slate-100/80"
                 >
                   <ProductVisual product={product} selectedColorId={activeColorId} />
                 </div>
 
-                <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3.5 sm:gap-4">
+                <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
-                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-2 ${accent.badge}`}>
-                      {product.categoryLabel} · {product.printTime} · {product.ageRange}
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5 ${accent.badge}`}>
+                      {product.categoryLabel} · {product.printTime}
                     </span>
                     <h3
                       onClick={() => onSelectProduct(product)}
-                      className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors cursor-pointer"
+                      className="text-base font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors cursor-pointer leading-snug"
                     >
                       {product.title}
                     </h3>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2 leading-relaxed">
                       {product.shortDescription}
                     </p>
                   </div>
 
                   {/* Quick Color Swatch Tester for SVG Models */}
                   {!product.imageUrl && (
-                    <div className="flex items-center gap-2.5 rounded-xl bg-slate-50/80 border border-slate-100 px-3 py-2">
-                      <span className="text-xs font-semibold text-slate-500 mr-1">Try color:</span>
+                    <div className="flex items-center gap-2 rounded-xl bg-white/80 border border-slate-200/70 px-2.5 py-1.5">
+                      <span className="text-[11px] font-semibold text-slate-500 mr-0.5">Color:</span>
                       {FILAMENT_COLORS.slice(0, 4).map((c) => (
                         <button
                           key={c.id}
@@ -170,7 +178,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                             setCardColors((prev) => ({ ...prev, [product.id]: c.id }))
                           }
                           aria-label={`Preview ${product.title} in ${c.name}`}
-                          className={`w-7 h-7 rounded-full border-2 transition-all cursor-pointer ${
+                          className={`w-6 h-6 rounded-full border-2 transition-all cursor-pointer ${
                             activeColorId === c.id
                               ? 'border-slate-900 ring-2 ring-slate-900/20 scale-110 shadow-sm'
                               : 'border-white ring-1 ring-slate-200 hover:scale-105'
@@ -181,22 +189,22 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
-                    <span className="text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">
+                  <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-200/60">
+                    <span className={`px-2.5 py-1 rounded-lg text-sm sm:text-base font-extrabold tabular-nums ${accent.priceBg}`}>
                       {product.priceLabel}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => onSelectProduct(product)}
-                        className="px-3 sm:px-3.5 py-2 min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-800 hover:bg-slate-100 hover:border-slate-300 transition-colors cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1.5 min-h-[38px] rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Details
                       </button>
                       <button
                         type="button"
                         onClick={() => onOpenCustomOrder(product.title, activeColorId)}
-                        className="px-3 sm:px-3.5 py-2 min-h-[40px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-semibold shadow-sm hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
+                        className="px-3 py-1.5 min-h-[38px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-xs font-semibold shadow-sm hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
                       >
                         Order Custom
                       </button>
