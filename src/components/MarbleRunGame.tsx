@@ -654,22 +654,22 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
         </div>
 
         {/* Right Side Tactile Controls & Custom Game CTA */}
-        <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-5 bg-slate-50/70">
-          <div className="space-y-4">
+        <div className="lg:col-span-4 p-4 sm:p-5 flex flex-col justify-between gap-4 sm:gap-5 bg-gradient-to-b from-indigo-50/70 via-slate-50/80 to-amber-50/50">
+          <div className="space-y-3 sm:space-y-4">
             <div>
-              <h4 className="text-base font-extrabold text-slate-900 mb-1">Tap Controls</h4>
+              <h4 className="text-base font-extrabold text-slate-900 mb-0.5">Tap Controls</h4>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Click right on the track or use these tactile studio buttons to launch marbles and
                 boost the gears.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-2.5">
+            <div className="grid grid-cols-2 lg:grid-cols-1 gap-2 sm:gap-2.5">
               <button
                 type="button"
                 disabled={gameState !== 'PLAYING'}
                 onClick={() => spawnMarble('topBridge')}
-                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-rose-600 to-red-500 text-white font-semibold text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-3 sm:px-4 min-h-[44px] rounded-xl bg-gradient-to-r from-rose-600 to-red-500 text-white font-semibold text-xs sm:text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
               >
                 Drop New Marble
               </button>
@@ -678,17 +678,17 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                 type="button"
                 disabled={gameState !== 'PLAYING'}
                 onClick={crankGear}
-                className="w-full py-3 px-4 min-h-[46px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
+                className="w-full py-2.5 sm:py-3 px-3 sm:px-4 min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-bold text-xs sm:text-sm shadow-sm hover:brightness-105 active:scale-[0.99] disabled:opacity-45 transition-all cursor-pointer"
               >
-                Crank Yellow Gear ({gearSpeed > 1 ? 'Turbo!' : '1x Speed'})
+                Crank Gear ({gearSpeed > 1 ? 'Turbo!' : '1x'})
               </button>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="col-span-2 lg:col-span-1 grid grid-cols-2 gap-2 sm:gap-2.5">
                 <button
                   type="button"
                   disabled={gameState !== 'PLAYING'}
                   onClick={() => triggerBumper(0)}
-                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
+                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm hover:bg-indigo-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
                 >
                   Tap Top Bumper
                 </button>
@@ -696,7 +696,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
                   type="button"
                   disabled={gameState !== 'PLAYING'}
                   onClick={() => triggerBumper(1)}
-                  className="py-2.5 px-3 min-h-[44px] rounded-xl bg-emerald-600 text-white font-semibold text-xs shadow-sm hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
+                  className="py-2.5 px-3 min-h-[42px] rounded-xl bg-emerald-600 text-white font-semibold text-xs shadow-sm hover:bg-emerald-700 active:scale-[0.98] disabled:opacity-45 transition-all cursor-pointer"
                 >
                   Tap Mid Bumper
                 </button>

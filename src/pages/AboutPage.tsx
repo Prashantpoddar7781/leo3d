@@ -92,8 +92,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
 
       {/* Studio Maker Setup & Workbench Specs */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="rounded-2xl border border-indigo-200/80 bg-white shadow-sm p-6 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600">01. CAD &amp; Design</p>
+        <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/75 via-white to-sky-50/50 shadow-sm p-6 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">01. CAD &amp; Design</p>
           <h3 className="text-lg font-extrabold text-slate-900">Parametric &amp; Mesh Tools</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
             Precision gear tolerances (0.25mm clearance) for moving marble lifts, combined with
@@ -101,8 +101,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/80 bg-white shadow-sm p-6 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-rose-600">02. Print Lab Hardware</p>
+        <div className="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/75 via-white to-amber-50/50 shadow-sm p-6 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-rose-600">02. Print Lab Hardware</p>
           <h3 className="text-lg font-extrabold text-slate-900">Direct-Drive FDM Printers</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
             0.4mm hardened brass nozzles printing 0.16mm–0.20mm smooth layers on textured PEI
@@ -110,8 +110,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
           </p>
         </div>
 
-        <div className="rounded-2xl border border-emerald-200/80 bg-white shadow-sm p-6 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">03. Materials</p>
+        <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/75 via-white to-teal-50/50 shadow-sm p-6 space-y-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">03. Materials</p>
           <h3 className="text-lg font-extrabold text-slate-900">100% Plant-Based PLA</h3>
           <p className="text-sm text-slate-600 leading-relaxed">
             Bright, high-impact toy colors and silk metallics that stay sturdy during play without

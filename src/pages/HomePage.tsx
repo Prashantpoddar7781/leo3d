@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { ArrowRight, Gamepad2, Film, Star } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Gamepad2, Film, Star, Plane, Sparkles, Palette, Layers } from 'lucide-react';
 import { INITIAL_REVIEWS, PRODUCTS, PageId, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
 
@@ -9,27 +9,56 @@ interface HomePageProps {
   onOpenCustomOrder: (projectTitle?: string) => void;
 }
 
-const HERO_SHOWCASE = [
+const LAB_HIGHLIGHTS = [
   {
-    id: 'marble',
-    title: 'Motorized Chain-Lift Marble Run',
-    meta: 'Games & Puzzles · 24h Print · 18 Snap-Fit Parts',
-    imageUrl: '/assets/aistudio/unnamed__16__00e7a54b.png',
-    alt: 'Colorful red, blue, yellow and white 3D printed motorized marble run game with blue and green marbles',
+    title: 'Marble Coasters',
+    subtitle: 'Motorized & Interactive',
+    icon: Gamepad2,
+    cardClass: 'from-indigo-500/12 via-blue-500/8 to-sky-500/12 border-indigo-200/90',
+    iconClass: 'bg-indigo-600 text-white shadow-indigo-600/25',
   },
   {
-    id: 'eagle',
-    title: 'Voronoi Lattice Eagle Sculpture',
-    meta: 'Sculptures & Desk Art · 14h Print · Silk Silver PLA',
-    imageUrl: '/assets/aistudio/106357_cbaa4b04.jpg',
-    alt: 'White 3D printed Voronoi lattice eagle sculpture perched on an organic branch',
+    title: 'Glider Planes',
+    subtitle: 'Snap-Fit Aerodynamics',
+    icon: Plane,
+    cardClass: 'from-rose-500/12 via-pink-500/8 to-orange-500/12 border-rose-200/90',
+    iconClass: 'bg-rose-500 text-white shadow-rose-500/25',
+  },
+  {
+    title: 'Voronoi Art',
+    subtitle: 'Sculpted Desk Figures',
+    icon: Sparkles,
+    cardClass: 'from-emerald-500/12 via-teal-500/8 to-cyan-500/12 border-emerald-200/90',
+    iconClass: 'bg-emerald-600 text-white shadow-emerald-600/25',
+  },
+  {
+    title: 'Custom Colors',
+    subtitle: '100% Plant-Safe PLA',
+    icon: Palette,
+    cardClass: 'from-amber-500/15 via-yellow-500/10 to-orange-500/12 border-amber-200/90',
+    iconClass: 'bg-amber-500 text-white shadow-amber-500/25',
   },
 ];
 
 const CARD_THEMES = [
-  { border: 'border-slate-200/90', shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-950/10', strip: 'bg-gradient-to-r from-rose-500 to-amber-500' },
-  { border: 'border-slate-200/90', shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-950/10', strip: 'bg-gradient-to-r from-indigo-600 to-sky-500' },
-  { border: 'border-slate-200/90', shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-950/10', strip: 'bg-gradient-to-r from-amber-500 to-emerald-500' },
+  {
+    border: 'border-rose-200/90',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-rose-500/10',
+    strip: 'bg-gradient-to-r from-rose-500 via-pink-500 to-amber-500',
+    badge: 'bg-rose-50 text-rose-700 border-rose-200/80',
+  },
+  {
+    border: 'border-indigo-200/90',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-indigo-500/10',
+    strip: 'bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400',
+    badge: 'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+  },
+  {
+    border: 'border-emerald-200/90',
+    shadow: 'shadow-sm hover:shadow-xl hover:shadow-emerald-500/10',
+    strip: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400',
+    badge: 'bg-emerald-50 text-emerald-700 border-emerald-200/80',
+  },
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({
@@ -37,28 +66,39 @@ export const HomePage: React.FC<HomePageProps> = ({
   onSelectProduct,
   onOpenCustomOrder,
 }) => {
-  const [heroIndex, setHeroIndex] = useState(0);
-  const activeHero = HERO_SHOWCASE[heroIndex];
   const featuredProducts = PRODUCTS.slice(0, 3);
   const featuredReview = INITIAL_REVIEWS[0];
 
   return (
-    <div className="space-y-14 sm:space-y-20 pb-20">
-      {/* Studio Split-Screen Hero */}
-      <section className="relative bg-gradient-to-br from-slate-50 via-indigo-50/60 to-amber-50/50 border-b border-slate-200/80 overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+    <div className="space-y-12 sm:space-y-18 pb-16 sm:pb-20">
+      {/* Vibrant Studio Hero — Compact & Mobile-Friendly */}
+      <section className="relative bg-gradient-to-br from-indigo-50/90 via-rose-50/60 to-amber-50/80 border-b border-slate-200/80 overflow-hidden">
+        {/* Soft decorative ambient color blobs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-indigo-400/15 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-0 w-80 h-80 rounded-full bg-rose-400/15 blur-3xl"
+        />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
             {/* Left Column: Typographic Hierarchy */}
-            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-              <div className="space-y-4">
-                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-semibold text-indigo-700 w-fit">
-                  <span className="w-2 h-2 rounded-full bg-indigo-600" />
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
+              <div className="space-y-3.5">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-indigo-200/80 text-xs font-semibold text-indigo-700 shadow-xs w-fit">
+                  <span className="w-2 h-2 rounded-full bg-gradient-to-r from-indigo-600 to-rose-500" />
                   14-Year-Old 3D Designer · CAD &amp; Toy Maker
                 </span>
-                <h1 className="text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-slate-900 tracking-tight leading-[1.05] [text-wrap:balance]">
-                  Wild 3D Planes, Sculptures &amp; Playable Games.
+                <h1 className="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold text-slate-900 tracking-tight leading-[1.06] [text-wrap:balance]">
+                  Wild 3D Planes, Sculptures &amp;{' '}
+                  <span className="bg-gradient-to-r from-indigo-600 via-rose-500 to-amber-500 bg-clip-text text-transparent">
+                    Playable Games.
+                  </span>
                 </h1>
-                <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+                <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
                   Every plane, gear puzzle, and marble coaster is designed in 3D CAD by Leo and
                   printed layer by layer in bright, kid-safe PLA. Pick your colors or test-drive
                   his marble game right here.
@@ -69,7 +109,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('products')}
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 hover:shadow-lg hover:from-indigo-700 hover:to-blue-700 active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 hover:shadow-lg hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Gamepad2 className="w-4 h-4" />
                   Explore Models &amp; Play Game
@@ -77,93 +117,100 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenCustomOrder()}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl border border-slate-300 bg-white/90 text-slate-800 text-sm font-semibold shadow-sm hover:bg-white hover:border-slate-400 active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] rounded-xl border border-rose-200 bg-white/90 text-rose-700 text-sm font-semibold shadow-sm hover:bg-rose-50 hover:border-rose-300 active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
                 >
                   Order a Custom Print
                 </button>
               </div>
-
-              {/* Real Photo Switcher Controls */}
-              <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                {HERO_SHOWCASE.map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setHeroIndex(idx)}
-                    className={`px-4 py-2 min-h-[42px] rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap ${
-                      heroIndex === idx
-                        ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                        : 'bg-white/80 text-slate-700 border-slate-200 hover:bg-white hover:border-slate-300'
-                    }`}
-                  >
-                    {idx === 0 ? '01. Marble Run Game' : '02. Voronoi Eagle'}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Right Column: Real Uploaded Work Showcase */}
-            <div className="lg:col-span-6">
-              <div className="relative h-full min-h-[320px] sm:min-h-[380px] lg:min-h-[450px] rounded-3xl overflow-hidden border border-slate-200/80 shadow-2xl shadow-slate-900/15 bg-slate-100">
-                <img
-                  src={activeHero.imageUrl}
-                  alt={activeHero.alt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent text-white">
-                  <p className="text-xs text-amber-300 font-semibold mb-1 tracking-wide">{activeHero.meta}</p>
-                  <p className="text-lg sm:text-xl font-extrabold">{activeHero.title}</p>
+            {/* Right Column: Compact Colorful Lab Bento (No duplicate oversized photos) */}
+            <div className="lg:col-span-5">
+              <div className="rounded-3xl border border-white/80 bg-white/75 backdrop-blur-md p-4 sm:p-5 shadow-xl shadow-indigo-950/8 space-y-3">
+                <div className="flex items-center justify-between px-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
+                    <Layers className="w-3.5 h-3.5 text-indigo-600" />
+                    Inside Leo&apos;s Print Lab
+                  </span>
+                  <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                    4 Specialties
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  {LAB_HIGHLIGHTS.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        onClick={() => onNavigate('products')}
+                        className={`text-left rounded-2xl border bg-gradient-to-br ${item.cardClass} p-3.5 sm:p-4 hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer`}
+                      >
+                        <div
+                          className={`w-8 h-8 rounded-xl ${item.iconClass} shadow-sm flex items-center justify-center mb-2.5`}
+                        >
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <p className="text-xs sm:text-sm font-extrabold text-slate-900 leading-tight">
+                          {item.title}
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-600 mt-0.5">
+                          {item.subtitle}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Full-Width 4-Column Studio Stats Strip Below Hero */}
-          <div className="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-sm p-4 sm:p-5 shadow-sm">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-indigo-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Catalog</span>
+          {/* Full-Width 4-Column Vibrant Studio Stats Strip Below Hero */}
+          <div className="mt-8 sm:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/90 to-sky-50/80 p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-indigo-600" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Catalog</span>
               </div>
               <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">42+</p>
-              <p className="text-xs font-medium text-slate-600 mt-1">
+              <p className="text-xs font-medium text-slate-600 mt-0.5">
                 Original 3D Models Designed
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-sm p-4 sm:p-5 shadow-sm">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Experience</span>
+            <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 to-orange-50/80 p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">Experience</span>
               </div>
               <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">
                 1,140 hrs
               </p>
-              <p className="text-xs font-medium text-slate-600 mt-1">
+              <p className="text-xs font-medium text-slate-600 mt-0.5">
                 Total 3D Printing Logged
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-sm p-4 sm:p-5 shadow-sm">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Maker</span>
+            <div className="rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/90 to-pink-50/80 p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600">Maker</span>
               </div>
               <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">
                 Age 14
               </p>
-              <p className="text-xs font-medium text-slate-600 mt-1">
+              <p className="text-xs font-medium text-slate-600 mt-0.5">
                 Designing &amp; Slicing Since Age 11
               </p>
             </div>
-            <div className="rounded-2xl border border-slate-200/90 bg-white/90 backdrop-blur-sm p-4 sm:p-5 shadow-sm">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Material</span>
+            <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-teal-50/80 p-4 sm:p-5 shadow-sm">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Material</span>
               </div>
               <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">
                 100% PLA
               </p>
-              <p className="text-xs font-medium text-slate-600 mt-1">
+              <p className="text-xs font-medium text-slate-600 mt-0.5">
                 Plant-Based Kid-Safe Filament
               </p>
             </div>
@@ -171,8 +218,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Sleek Midnight Marquee Ribbon */}
-      <div className="bg-[#0B1120] py-3.5 overflow-hidden border-y border-slate-800">
+      {/* Vibrant Midnight Gradient Marquee Ribbon */}
+      <div className="bg-gradient-to-r from-indigo-950 via-slate-900 to-rose-950 py-3.5 overflow-hidden border-y border-indigo-900/60">
         <div className="flex whitespace-nowrap animate-marquee text-xs sm:text-sm font-semibold text-amber-300 gap-8">
           <span>Motorized Marble Runs</span>
           <span aria-hidden="true" className="text-white">
@@ -238,15 +285,15 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onSelectProduct(product)}
                 className={`group rounded-2xl border ${theme.border} ${theme.shadow} bg-white overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1 transition-all duration-300`}
               >
-                <div className={`h-1 w-full ${theme.strip}`} />
+                <div className={`h-1.5 w-full ${theme.strip}`} />
                 <div className="aspect-[4/3] overflow-hidden border-b border-slate-100">
                   <ProductVisual product={product} />
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
-                    <p className="text-xs font-semibold text-slate-500 mb-1">
+                    <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-2 ${theme.badge}`}>
                       {product.categoryLabel} · {product.printTime} · {product.ageRange}
-                    </p>
+                    </span>
                     <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors">
                       {product.title}
                     </h3>

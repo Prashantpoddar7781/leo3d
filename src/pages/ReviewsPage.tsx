@@ -7,10 +7,10 @@ interface ReviewsPageProps {
 }
 
 const REVIEW_THEMES = [
-  { bg: 'bg-white border-indigo-200/80', accent: 'bg-indigo-500' },
-  { bg: 'bg-white border-amber-200/80', accent: 'bg-amber-500' },
-  { bg: 'bg-white border-emerald-200/80', accent: 'bg-emerald-500' },
-  { bg: 'bg-white border-rose-200/80', accent: 'bg-rose-500' },
+  { bg: 'bg-gradient-to-br from-indigo-50/70 via-white to-sky-50/50 border-indigo-200/80', accent: 'bg-gradient-to-r from-indigo-600 to-sky-500' },
+  { bg: 'bg-gradient-to-br from-amber-50/70 via-white to-orange-50/50 border-amber-200/80', accent: 'bg-gradient-to-r from-amber-500 to-orange-500' },
+  { bg: 'bg-gradient-to-br from-emerald-50/70 via-white to-teal-50/50 border-emerald-200/80', accent: 'bg-gradient-to-r from-emerald-500 to-teal-500' },
+  { bg: 'bg-gradient-to-br from-rose-50/70 via-white to-pink-50/50 border-rose-200/80', accent: 'bg-gradient-to-r from-rose-500 to-pink-500' },
 ];
 
 export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) => {
