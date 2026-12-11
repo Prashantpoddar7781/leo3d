@@ -318,24 +318,37 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Two-Action Highlight: Live Game + Behind the Scenes Videos */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="rounded-3xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-blue-900 text-white p-6 sm:p-8 border border-indigo-800/60 shadow-xl shadow-indigo-950/15 flex flex-col justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-semibold border border-amber-400/30">
-              Interactive Arcade
-            </span>
-            <h3 className="text-2xl font-extrabold leading-snug">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-indigo-900 to-violet-900 text-white p-6 sm:p-8 border border-indigo-700/50 shadow-xl shadow-indigo-950/20 flex flex-col justify-between gap-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-amber-400/20 blur-2xl"
+          />
+          <div className="relative space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-semibold border border-amber-400/30">
+                <Gamepad2 className="w-3.5 h-3.5" />
+                Interactive Arcade
+              </span>
+              <span className="text-[11px] font-medium text-indigo-200/80">Browser Playable</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
               Tap &amp; Play Leo&apos;s Marble Run Right in Your Browser
             </h3>
             <p className="text-sm text-indigo-100/90 leading-relaxed">
               Drop marbles down the red S-curve, tap the blue bumper pegs for combos, and crank the
               yellow lift gear before ordering your own custom-colored real 3D print!
             </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-indigo-100">
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">45s Arcade + Free Play</span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Turbo Gear Boost</span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Live Sound FX</span>
+            </div>
           </div>
-          <div>
+          <div className="relative">
             <button
               type="button"
               onClick={() => onNavigate('products')}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-amber-400 text-slate-950 text-sm font-bold shadow-md hover:bg-amber-300 transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 text-sm font-bold shadow-md hover:brightness-105 transition-all cursor-pointer"
             >
               <Gamepad2 className="w-4 h-4" />
               Play Marble Game Now
@@ -343,20 +356,33 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        <div className="rounded-3xl bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 text-white p-6 sm:p-8 border border-emerald-800/50 shadow-xl shadow-emerald-950/15 flex flex-col justify-between gap-6">
-          <div className="space-y-2.5">
-            <span className="inline-block px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-semibold border border-emerald-400/30">
-              Behind the Scenes
-            </span>
-            <h3 className="text-2xl font-extrabold leading-snug">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-teal-900 to-cyan-950 text-white p-6 sm:p-8 border border-emerald-700/50 shadow-xl shadow-emerald-950/20 flex flex-col justify-between gap-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-emerald-400/20 blur-2xl"
+          />
+          <div className="relative space-y-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-semibold border border-emerald-400/30">
+                <Film className="w-3.5 h-3.5" />
+                Behind the Scenes
+              </span>
+              <span className="text-[11px] font-medium text-emerald-200/80">Interactive Reels</span>
+            </div>
+            <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
               Watch How Every Plane &amp; Toy Is Designed and Printed
             </h3>
             <p className="text-sm text-emerald-100/90 leading-relaxed">
               Check out interactive timelapse reels of the 24-hour marble run print, SkyDart CAD
               wing tests, and layer-by-layer slicing.
             </p>
+            <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-semibold text-emerald-100">
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">3 Studio Reels</span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">1x / 2x Speed</span>
+              <span className="px-2.5 py-1 rounded-full bg-white/10 border border-white/10">Layer Counter</span>
+            </div>
           </div>
-          <div>
+          <div className="relative">
             <button
               type="button"
               onClick={() => onNavigate('behind-the-scenes')}
@@ -371,30 +397,34 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Adjacent Proof Quote */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-white to-rose-50/70 shadow-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-1.5 text-amber-500">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-4 h-4 fill-current" />
-              ))}
-              <span className="text-xs font-semibold text-slate-700 ml-1.5 tabular-nums">
-                5.0 / 5 Parent &amp; Kid Rated
-              </span>
+        <div className="rounded-3xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-rose-50/45 to-indigo-50/60 shadow-sm overflow-hidden">
+          <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-rose-500 to-indigo-600" />
+          <div className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 border border-amber-200/80 text-amber-500 shadow-xs">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} className="w-3.5 h-3.5 fill-current" />
+                ))}
+                <span className="text-xs font-bold text-slate-800 ml-1 tabular-nums">
+                  5.0 / 5 Parent &amp; Kid Rated
+                </span>
+              </div>
+              <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                &ldquo;{featuredReview.quote}&rdquo;
+              </p>
+              <p className="text-xs font-semibold text-slate-600">
+                {featuredReview.authorName} · {featuredReview.role} ·{' '}
+                <span className="text-indigo-600">{featuredReview.productBought}</span>
+              </p>
             </div>
-            <p className="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
-              &ldquo;{featuredReview.quote}&rdquo;
-            </p>
-            <p className="text-xs font-medium text-slate-600">
-              {featuredReview.authorName} · {featuredReview.role} · {featuredReview.productBought}
-            </p>
+            <button
+              type="button"
+              onClick={() => onNavigate('reviews')}
+              className="w-full md:w-auto px-5 py-3 min-h-[44px] rounded-full border border-indigo-200 bg-white text-sm font-semibold text-indigo-700 shadow-sm hover:bg-indigo-50 hover:border-indigo-300 transition-all cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Read All Reviews
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('reviews')}
-            className="w-full md:w-auto px-5 py-3 min-h-[44px] rounded-full border border-slate-300 bg-white text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer whitespace-nowrap shrink-0"
-          >
-            Read All Reviews
-          </button>
         </div>
       </section>
     </div>

@@ -95,10 +95,15 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
       {/* Product Catalog Grid */}
       <section id="catalog-grid" className="space-y-5 sm:space-y-6 scroll-mt-20">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            All 3D Printed Models ({visibleProducts.length})
-          </h2>
+        <div className="rounded-2xl border border-indigo-100 bg-white/85 backdrop-blur-sm p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">
+              Custom Printed in Plant-Safe PLA
+            </p>
+            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+              All 3D Printed Models ({visibleProducts.length})
+            </h2>
+          </div>
 
           {/* Mobile-Friendly Horizontal Scrollable Filter Pills */}
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1 sm:flex-wrap sm:overflow-visible sm:pb-0 sm:mx-0 sm:px-0">
@@ -110,7 +115,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 className={`px-4 py-2 min-h-[40px] rounded-full text-xs font-semibold border transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   filter === cat.id
                     ? cat.activeBg
-                    : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-white hover:border-slate-300'
                 }`}
               >
                 {cat.label}
@@ -155,7 +160,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
                   {/* Quick Color Swatch Tester for SVG Models */}
                   {!product.imageUrl && (
-                    <div className="flex items-center gap-2.5 py-0.5">
+                    <div className="flex items-center gap-2.5 rounded-xl bg-slate-50/80 border border-slate-100 px-3 py-2">
                       <span className="text-xs font-semibold text-slate-500 mr-1">Try color:</span>
                       {FILAMENT_COLORS.slice(0, 4).map((c) => (
                         <button
@@ -201,6 +206,28 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               </article>
             );
           })}
+        </div>
+
+        {/* Bottom Custom Idea Banner */}
+        <div className="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-900/60 shadow-xl p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="space-y-1 max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+              Custom CAD &amp; Multi-Color Prints
+            </p>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+              Don&apos;t See Your Dream Color or Model?
+            </h3>
+            <p className="text-sm text-slate-300">
+              Pick any two filament colors or send Leo a brand-new toy idea to slice and print for you.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onOpenCustomOrder()}
+            className="w-full sm:w-auto px-6 py-3.5 min-h-[46px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 text-sm font-bold shadow-md hover:brightness-105 transition-all cursor-pointer whitespace-nowrap"
+          >
+            Request a Custom Build
+          </button>
         </div>
       </section>
     </div>
