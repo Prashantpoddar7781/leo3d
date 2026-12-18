@@ -39,6 +39,11 @@
   scrollbar-width: none;
 }
 
+.admin-pane-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
 @keyframes marquee-scroll {
   0% {
     transform: translateX(0);

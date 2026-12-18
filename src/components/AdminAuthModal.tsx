@@ -28,11 +28,16 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -48,15 +53,15 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50">
+      <div className="absolute inset-0 bg-slate-950/75 backdrop-blur-sm" onClick={onClose} />
+      <div className="relative z-10 h-dvh overflow-y-auto overscroll-contain">
+        <div className="min-h-full flex flex-col p-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="admin-auth-title"
-        className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden"
+        className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden m-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-rose-500 to-amber-500" />
@@ -160,6 +165,8 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
               </div>
             </form>
           )}
+        </div>
+      </div>
         </div>
       </div>
     </div>

@@ -16,16 +16,37 @@ import { CustomOrderModal } from './components/CustomOrderModal';
 import { AdminAuthModal } from './components/AdminAuthModal';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
 
-const STORAGE_KEY = 'leo3d_products_v1';
+const STORAGE_KEY = 'leo3d_products_v2';
+const FEATURED_SYNC_KEY = 'leo3d_home_featured_v1';
+
+const HOME_FEATURED_IDS = new Set([
+  'articulated-pokeball-fidget',
+  'custom-name-clicker-keychain',
+  'gear-shifter-fidget',
+]);
+
+const withHomeFeatured = (list: ProductItem[]): ProductItem[] =>
+  list.map((product) => ({
+    ...product,
+    featured: HOME_FEATURED_IDS.has(product.id),
+  }));
 
 const loadSavedProducts = (): ProductItem[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return PRODUCTS;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed) && parsed.length > 0) {
-      return parsed;
+    let list: ProductItem[] = PRODUCTS;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        list = parsed;
+      }
     }
+    // Apply the current home lineup once, including catalogs already saved in this browser.
+    if (!localStorage.getItem(FEATURED_SYNC_KEY)) {
+      list = withHomeFeatured(list);
+      localStorage.setItem(FEATURED_SYNC_KEY, '1');
+    }
+    return list;
   } catch {
     // Fall back to default catalog
   }
@@ -52,6 +73,7 @@ export default function App() {
   const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
 
   const brandTapTimesRef = useRef<number[]>([]);
+  const brandTouchCountedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -69,17 +91,22 @@ export default function App() {
 
   const handleBrandClick = () => {
     const now = Date.now();
-    const recent = brandTapTimesRef.current.filter((t) => now - t < 1600);
+    const recent = brandTapTimesRef.current.filter((t) => now - t < 4000);
     recent.push(now);
     brandTapTimesRef.current = recent;
 
     if (recent.length >= 3) {
       brandTapTimesRef.current = [];
+      setMobileMenuOpen(false);
       setAdminAuthOpen(true);
       return;
     }
 
-    navigateTo('home');
+    if (activePage !== 'home') {
+      navigateTo('home');
+    } else if (recent.length === 1 && window.scrollY > 20) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   const handleResetDefaults = () => {
@@ -106,11 +133,22 @@ export default function App() {
         <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-amber-400 to-rose-500" />
 
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-8">
-          {/* Zone 1: Single-line Brand Wordmark (3 rapid clicks opens Admin prompt) */}
+          {/* Zone 1: Single-line Brand Wordmark (3 rapid taps opens Admin prompt) */}
           <button
             type="button"
-            onClick={handleBrandClick}
-            className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
+            onPointerUp={(event) => {
+              if (event.pointerType === 'mouse') return;
+              brandTouchCountedRef.current = true;
+              handleBrandClick();
+            }}
+            onClick={() => {
+              if (brandTouchCountedRef.current) {
+                brandTouchCountedRef.current = false;
+                return;
+              }
+              handleBrandClick();
+            }}
+            className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 touch-manipulation select-none py-1.5 pr-2"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-amber-400 shrink-0" />
             Leo&apos;s 3D Lab

@@ -54,7 +54,7 @@ export const PRODUCTS: ProductItem[] = [
       'Inspired by amusement park coasters, Leo spent 3 weeks perfecting the yellow drive gear tolerance so marbles never jam on the lift.',
     imageUrl: '/assets/aistudio/unnamed__16__00e7a54b.png',
     defaultColorId: 'toy-red',
-    featured: true,
+    featured: false,
     playableOnPage: true,
   },
   {
@@ -95,6 +95,7 @@ export const PRODUCTS: ProductItem[] = [
       '/assets/products/04_Pokeballs_Closed.jpg',
     ],
     defaultColorId: 'toy-red',
+    featured: true,
   },
   {
     id: 'articulated-octopus',
@@ -149,6 +150,7 @@ export const PRODUCTS: ProductItem[] = [
       'Clips onto backpacks or pencil cases and uses real mechanical keyboard switches under custom 3D-printed letter caps.',
     imageUrl: '/assets/products/08_Custom_Name_Keychains.jpg',
     defaultColorId: 'toy-red',
+    featured: true,
   },
   {
     id: 'articulated-shark',
@@ -182,6 +184,7 @@ export const PRODUCTS: ProductItem[] = [
       'Features a real 5-speed + reverse H-pattern gate with a smooth ball-joint stick that snaps into every gear.',
     imageUrl: '/assets/products/10_Gear_Shifter.jpg',
     defaultColorId: 'toy-red',
+    featured: true,
   },
   {
     id: 'spiral-twist-fidget',

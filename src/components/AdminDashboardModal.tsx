@@ -11,6 +11,7 @@ import {
   RotateCcw,
   Image as ImageIcon,
   Sparkles,
+  ArrowLeft,
 } from 'lucide-react';
 import { ProductItem } from '../data/catalog';
 
@@ -73,6 +74,18 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [photoUrlInput, setPhotoUrlInput] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
+  const [mobileView, setMobileView] = useState<'list' | 'editor'>('list');
+  const openedAtRef = React.useRef(0);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    openedAtRef.current = Date.now();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -87,7 +100,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     }
     setConfirmReset(false);
     setStatusMessage('');
-  }, [isOpen, products, selectedId]);
+    setMobileView('list');
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -100,11 +114,18 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
   if (!isOpen) return null;
 
+  const handleBackdropClose = () => {
+    // Ignore the tap that just unlocked the dashboard, which iOS can deliver again on the new overlay.
+    if (Date.now() - openedAtRef.current < 700) return;
+    onClose();
+  };
+
   const selectProduct = (item: ProductItem) => {
     setSelectedId(item.id);
     setDraft({ ...item });
     setPhotos(getProductPhotos(item));
     setStatusMessage('');
+    setMobileView('editor');
   };
 
   const showToast = (msg: string) => {
@@ -166,6 +187,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     setSelectedId(newId);
     setDraft(newItem);
     setPhotos([]);
+    setMobileView('editor');
     showToast('New product created! Add details and photos below.');
   };
 
@@ -218,15 +240,16 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center sm:p-4"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center sm:p-4">
+      <div
+        className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"
+        onClick={handleBackdropClose}
+      />
       <div
         role="dialog"
         aria-modal="true"
         aria-label="Admin Dashboard"
-        className="bg-[#FAF9F6] sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-6xl h-full sm:h-[90dvh] flex flex-col overflow-hidden"
+        className="relative bg-[#FAF9F6] sm:rounded-3xl border border-slate-200 shadow-2xl w-full max-w-6xl h-dvh max-h-dvh sm:h-[90dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] sm:pt-0 sm:pb-0"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Studio Admin Bar */}
@@ -290,11 +313,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
           </div>
         </div>
 
-        {/* Main Workspace Split */}
-        <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12">
+        {/* Main Workspace Split — Mobile uses full-screen List/Editor switch, Desktop uses 2-column scrollable grid */}
+        <div className="flex-1 min-h-0 h-full overflow-hidden grid grid-cols-1 lg:grid-cols-12 grid-rows-[minmax(0,1fr)]">
           {/* Left Product List */}
-          <aside className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 bg-white flex flex-col max-h-[34vh] lg:max-h-none">
-            <div className="p-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+          <aside
+            className={`lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 bg-white h-full min-h-0 max-h-full flex-col overflow-hidden ${
+              mobileView === 'list' ? 'flex' : 'hidden lg:flex'
+            }`}
+          >
+            <div className="shrink-0 p-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
               <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
                 Catalog ({products.length})
               </span>
@@ -308,7 +335,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
+            <div className="admin-pane-scroll h-0 min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y p-2.5 space-y-1.5">
               {products.map((item) => {
                 const isSelected = item.id === draft?.id;
                 const thumb = item.gallery?.[0] || item.imageUrl;
@@ -362,7 +389,19 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
           </aside>
 
           {/* Right Product Editor */}
-          <div className="lg:col-span-8 overflow-y-auto p-4 sm:p-6">
+          <div
+            className={`admin-pane-scroll lg:col-span-8 h-full min-h-0 max-h-full overflow-y-auto overscroll-contain touch-pan-y p-4 sm:p-6 ${
+              mobileView === 'editor' ? 'block' : 'hidden lg:block'
+            }`}
+          >
+            <button
+              type="button"
+              onClick={() => setMobileView('list')}
+              className="lg:hidden mb-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 shadow-xs hover:bg-slate-50 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4 text-indigo-600" />
+              Back to All Products ({products.length})
+            </button>
             {statusMessage && (
               <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
