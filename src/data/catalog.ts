@@ -51,7 +51,7 @@ export const PRODUCTS: ProductItem[] = [
     shortDescription:
       'A colorful motorized chain-lift elevator that carries marbles up the tower, launches them down red S-curves, swirls them across a catch saucer, and drops them back into the gear loop.',
     story:
-      'Inspired by amusement park coasters, Leo spent 3 weeks perfecting the yellow drive gear tolerance so marbles never jam on the lift.',
+      'Inspired by amusement park coasters, Reyansh spent 3 weeks perfecting the yellow drive gear tolerance so marbles never jam on the lift.',
     imageUrl: '/assets/aistudio/unnamed__16__00e7a54b.png',
     defaultColorId: 'toy-red',
     featured: false,
@@ -249,7 +249,7 @@ export const PRODUCTS: ProductItem[] = [
     ageRange: 'Ages 5+',
     shortDescription: 'A simple, endlessly foldable cube for satisfying everyday fidgeting.',
     story:
-      'Clean, rounded edges and quiet hinges make this Leo’s go-to pocket fidget for studying and travel.',
+      'Clean, rounded edges and quiet hinges make this Reyansh’s go-to pocket fidget for studying and travel.',
     imageUrl: '/assets/products/14_Plain_Infinity_Cube.jpg',
     defaultColorId: 'silk-silver',
   },
@@ -274,7 +274,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     productBought: 'Motorized Chain-Lift Marble Run',
     date: 'October 2026',
     quote:
-      'Before this arrived, my boys spent every evening glued to tablets. Now they race colored marbles on Leo’s yellow-and-red gear lift for an hour after dinner and rebuild the tracks together.',
+      'Before this arrived, my boys spent every evening glued to tablets. Now they race colored marbles on Reyansh’s yellow-and-red gear lift for an hour after dinner and rebuild the tracks together.',
   },
   {
     id: 'rev-2',
@@ -284,7 +284,7 @@ export const INITIAL_REVIEWS: ReviewItem[] = [
     productBought: 'SkyDart Snap-Fit Glider Plane',
     date: 'September 2026',
     quote:
-      'I picked cobalt blue wings with a yellow tail and Leo put my initials on the side. The snap-fit parts clicked right together in 30 seconds and it actually glides super straight.',
+      'I picked cobalt blue wings with a yellow tail and Reyansh put my initials on the side. The snap-fit parts clicked right together in 30 seconds and it actually glides super straight.',
   },
   {
     id: 'rev-3',

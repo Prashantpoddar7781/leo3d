@@ -21,7 +21,7 @@ const FAQS = [
     a: 'Smaller gliders and gear cubes take 3.5 to 5 hours to print after school. Full motorized marble runs take around 24 hours across 18 modular pieces.',
   },
   {
-    q: 'How did Leo learn to design these at age 14?',
+    q: 'How did Reyansh learn to design these at age 14?',
     a: 'He started at age 11 printing simple backpack name tags, then taught himself CAD gear ratios, aerodynamics for indoor gliders, and Voronoi lattice sculpting.',
   },
 ];
@@ -43,7 +43,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
             Meet the Maker · Age 14 · 8th Grade CAD Builder
           </span>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.08] [text-wrap:balance]">
-            Hi, I&apos;m Leo — I Turn Wild Ideas Into{' '}
+            Hi, I&apos;m Reyansh — I Turn Wild Ideas Into{' '}
             <span className="bg-gradient-to-r from-rose-600 via-indigo-600 to-amber-500 bg-clip-text text-transparent">
               Real 3D Toys.
             </span>
@@ -73,7 +73,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
               onClick={onOpenCustomOrder}
               className="px-5 py-3 min-h-[46px] rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-900 shadow-sm text-sm font-semibold hover:brightness-98 transition-all cursor-pointer"
             >
-              Challenge Leo With an Idea
+              Challenge Reyansh With an Idea
             </button>
           </div>
         </div>
@@ -82,7 +82,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
           <div className="rounded-2xl overflow-hidden border-2 border-rose-200/90 shadow-lg shadow-rose-950/10 bg-slate-100">
             <img
               src="/assets/products/12_Twisty_Star.jpg"
-              alt="Twisty Star Fidget printed by Leo"
+              alt="Twisty Star Fidget printed by Reyansh"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover min-h-[170px] sm:min-h-[240px]"
             />
@@ -90,7 +90,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
           <div className="rounded-2xl overflow-hidden border-2 border-indigo-200/90 shadow-lg shadow-indigo-950/10 bg-slate-100">
             <img
               src="/assets/aistudio/unnamed__16__00e7a54b.png"
-              alt="Motorized 3D printed marble run built by Leo"
+              alt="Motorized 3D printed marble run built by Reyansh"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover min-h-[170px] sm:min-h-[240px]"
             />

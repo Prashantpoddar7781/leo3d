@@ -73,7 +73,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             Planes, Sculptures &amp; Interactive Games
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Browse Leo&apos;s favorite 3D-printed models below, swap filament colors on the planes
+            Browse Reyansh&apos;s favorite 3D-printed models below, swap filament colors on the planes
             and puzzles, or tap and play his live digital Marble Run game!
           </p>
         </div>
@@ -227,7 +227,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               Don&apos;t See Your Dream Color or Model?
             </h3>
             <p className="text-sm text-slate-300">
-              Pick any two filament colors or send Leo a brand-new toy idea to slice and print for you.
+              Pick any two filament colors or send Reyansh a brand-new toy idea to slice and print for you.
             </p>
           </div>
           <button

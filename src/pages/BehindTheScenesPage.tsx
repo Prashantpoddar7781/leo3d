@@ -10,7 +10,7 @@ interface BehindTheScenesPageProps {
 const STEPS = [
   {
     num: '01. Sketch & 3D CAD',
-    desc: 'Leo starts on graph paper, then builds snap-fit joints, gear teeth, and plane wings inside 3D CAD software.',
+    desc: 'Reyansh starts on graph paper, then builds snap-fit joints, gear teeth, and plane wings inside 3D CAD software.',
     bg: 'bg-gradient-to-br from-indigo-50/85 via-white to-sky-50/70 border-indigo-200/90',
     strip: 'bg-gradient-to-r from-indigo-600 to-sky-400',
     accent: 'text-indigo-700',
@@ -53,7 +53,7 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
           <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight [text-wrap:balance]">
             Behind the Scenes in{' '}
             <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 bg-clip-text text-transparent">
-              Leo&apos;s Print Lab
+              Reyansh&apos;s Print Lab
             </span>
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -110,7 +110,7 @@ export const BehindTheScenesPage: React.FC<BehindTheScenesPageProps> = ({
             Have a Cool Plane or Game Idea?
           </h3>
           <p className="text-sm font-medium text-slate-300">
-            Send your sketch or favorite colors and Leo will slice a custom 3D model just for you.
+            Send your sketch or favorite colors and Reyansh will slice a custom 3D model just for you.
           </p>
         </div>
         <button

@@ -57,7 +57,7 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; activeColor: string }> = [
   { id: 'home', label: 'Home', activeColor: 'text-indigo-600 bg-indigo-50/90' },
   { id: 'products', label: 'Products', activeColor: 'text-rose-600 bg-rose-50/90' },
   { id: 'behind-the-scenes', label: 'Making Of', activeColor: 'text-emerald-700 bg-emerald-50/90' },
-  { id: 'about', label: 'About Leo', activeColor: 'text-amber-700 bg-amber-50/90' },
+  { id: 'about', label: 'About Reyansh', activeColor: 'text-amber-700 bg-amber-50/90' },
   { id: 'reviews', label: 'Reviews', activeColor: 'text-sky-700 bg-sky-50/90' },
 ];
 
@@ -151,7 +151,7 @@ export default function App() {
             className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 touch-manipulation select-none py-1.5 pr-2"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-amber-400 shrink-0" />
-            Leo&apos;s 3D Lab
+            Reyansh&apos;s 3D Lab
           </button>
 
           {/* Zone 2: 5 Single-Line Text Navigation Links */}
@@ -257,7 +257,7 @@ export default function App() {
           <div className="space-y-1.5">
             <p className="font-display text-base font-extrabold text-white flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-amber-400" />
-              Leo&apos;s 3D Lab
+              Reyansh&apos;s 3D Lab
             </p>
             <p>Designed &amp; 3D printed in plant-safe PLA by a 14-year-old maker.</p>
           </div>

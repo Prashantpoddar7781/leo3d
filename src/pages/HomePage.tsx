@@ -111,7 +111,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </h1>
                 <p className="text-sm sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                  Every plane, gear puzzle, and marble coaster is designed in 3D CAD by Leo and
+                  Every plane, gear puzzle, and marble coaster is designed in 3D CAD by Reyansh and
                   printed layer by layer in bright, kid-safe PLA. Pick your colors or test-drive
                   his marble game right here.
                 </p>
@@ -142,7 +142,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex items-center justify-between px-1">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-800">
                     <Layers className="w-3.5 h-3.5 text-indigo-600" />
-                    Inside Leo&apos;s Print Lab
+                    Inside Reyansh&apos;s Print Lab
                   </span>
                   <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
                     4 Specialties
@@ -344,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="text-[11px] font-medium text-indigo-200/80">Browser Playable</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
-              Tap &amp; Play Leo&apos;s Marble Run Right in Your Browser
+              Tap &amp; Play Reyansh&apos;s Marble Run Right in Your Browser
             </h3>
             <p className="text-sm text-indigo-100/90 leading-relaxed">
               Drop marbles down the red S-curve, tap the blue bumper pegs for combos, and crank the

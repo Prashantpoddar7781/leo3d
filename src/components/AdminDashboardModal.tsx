@@ -176,7 +176,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       material: 'Kid-Safe PLA',
       ageRange: 'Ages 6+',
       shortDescription: 'Describe how this 3D print works and feels.',
-      story: 'Designed and 3D printed in plant-safe PLA by Leo.',
+      story: 'Designed and 3D printed in plant-safe PLA by Reyansh.',
       imageUrl: '',
       gallery: [],
       defaultColorId: 'cobalt-blue',
@@ -260,7 +260,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             </div>
             <div>
               <h2 className="text-base sm:text-lg font-extrabold tracking-tight">
-                Leo&apos;s 3D Lab · Admin Studio
+                Reyansh&apos;s 3D Lab · Admin Studio
               </h2>
               <p className="text-[11px] text-indigo-200/80">
                 {products.length} products live · Changes update the site immediately

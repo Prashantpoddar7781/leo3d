@@ -109,7 +109,7 @@ export const CustomOrderModal: React.FC<CustomOrderModalProps> = ({
                   Request Ticket · {submittedTicket}
                 </p>
                 <h4 className="text-xl font-extrabold text-slate-900 mt-1">
-                  Awesome! Leo Got Your Custom Build Idea
+                  Awesome! Reyansh Got Your Custom Build Idea
                 </h4>
                 <p className="text-sm text-slate-600 mt-2 max-w-md mx-auto leading-relaxed">
                   We saved your build specs for{' '}
@@ -121,7 +121,7 @@ export const CustomOrderModal: React.FC<CustomOrderModalProps> = ({
               </div>
               <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-left text-xs text-amber-950/80 space-y-1">
                 <p>
-                  <span className="font-bold text-amber-900">Builder Note:</span> Leo reviews
+                  <span className="font-bold text-amber-900">Builder Note:</span> Reyansh reviews
                   new custom color &amp; CAD requests after school and replies with a 3D slicer
                   preview within 24 hours.
                 </p>
@@ -138,7 +138,7 @@ export const CustomOrderModal: React.FC<CustomOrderModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                  What should Leo design &amp; print for you?
+                  What should Reyansh design &amp; print for you?
                 </label>
                 <select
                   value={projectType}
@@ -246,7 +246,7 @@ export const CustomOrderModal: React.FC<CustomOrderModalProps> = ({
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="Tell Leo what colors, obstacles, or plane style you'd love!"
+                  placeholder="Tell Reyansh what colors, obstacles, or plane style you'd love!"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"

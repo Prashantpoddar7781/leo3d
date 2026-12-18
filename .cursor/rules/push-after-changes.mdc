@@ -1,0 +1,6 @@
+---
+description: Commit and push Leo's 3D Lab changes after each completed change
+alwaysApply: true
+---
+
+After finishing a requested change in this project, commit it and push to the current branch without waiting to be asked. Do not push TextileHub or any other project as part of this work.

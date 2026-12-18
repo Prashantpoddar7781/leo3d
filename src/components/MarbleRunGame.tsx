@@ -281,7 +281,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
         }
       }
 
-      // Base platform (Red + Blue base like Leo's photo)
+      // Base platform (Red + Blue base like Reyansh's photo)
       ctx.fillStyle = '#EF4444';
       ctx.beginPath();
       ctx.roundRect(70, 354, 430, 34, 12);
@@ -515,7 +515,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
             Tap &amp; Play: Chain-Lift Marble Run
           </h3>
           <span className="text-xs text-indigo-200/80 hidden sm:inline">
-            Inspired by Leo&apos;s real 3D print
+            Inspired by Reyansh&apos;s real 3D print
           </span>
         </div>
 
@@ -570,7 +570,7 @@ export const MarbleRunGame: React.FC<MarbleRunGameProps> = ({ onRequestCustomGam
               <div className="max-w-md w-full bg-white rounded-3xl p-5 sm:p-7 text-center border border-slate-200 shadow-2xl">
                 <p className="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-1">Interactive Toy Preview</p>
                 <h4 className="text-lg sm:text-2xl font-extrabold text-slate-900 mb-2">
-                  Test Drive Leo&apos;s Marble Run
+                  Test Drive Reyansh&apos;s Marble Run
                 </h4>
                 <p className="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">
                   Drop colorful marbles onto the red S-track, tap the blue bumper pegs for bonus

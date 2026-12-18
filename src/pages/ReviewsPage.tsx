@@ -62,7 +62,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ products, onOpenCustom
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
             Real feedback from parents, birthday shoppers, classrooms, and kids who own one of
-            Leo&apos;s custom 3D-printed creations.
+            Reyansh&apos;s custom 3D-printed creations.
           </p>
         </div>
 
@@ -122,7 +122,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ products, onOpenCustom
           <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-rose-500 to-amber-500" />
           <div className="p-5 sm:p-6 space-y-4">
           <div>
-            <h2 className="text-lg font-extrabold text-slate-900">Leave a Note for Leo</h2>
+            <h2 className="text-lg font-extrabold text-slate-900">Leave a Note for Reyansh</h2>
             <p className="text-xs font-medium text-slate-500 mt-1">
               Got a 3D print or played the Marble Run game? Share what you thought!
             </p>
