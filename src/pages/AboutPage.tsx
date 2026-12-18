@@ -81,8 +81,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate, onOpenCustomOr
         <div className="relative lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-4">
           <div className="rounded-2xl overflow-hidden border-2 border-rose-200/90 shadow-lg shadow-rose-950/10 bg-slate-100">
             <img
-              src="/assets/aistudio/106357_cbaa4b04.jpg"
-              alt="Voronoi lattice eagle printed by Leo"
+              src="/assets/products/12_Twisty_Star.jpg"
+              alt="Twisty Star Fidget printed by Leo"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover min-h-[170px] sm:min-h-[240px]"
             />

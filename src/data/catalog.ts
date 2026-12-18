@@ -1,6 +1,6 @@
 export type PageId = 'home' | 'products' | 'behind-the-scenes' | 'about' | 'reviews';
 
-export type ProductCategory = 'all' | 'fidgets' | 'planes' | 'games' | 'sculptures';
+export type ProductCategory = 'all' | 'fidgets' | 'games';
 
 export interface FilamentColor {
   id: string;
@@ -56,93 +56,6 @@ export const PRODUCTS: ProductItem[] = [
     defaultColorId: 'toy-red',
     featured: true,
     playableOnPage: true,
-  },
-  {
-    id: 'voronoi-eagle',
-    title: 'Voronoi Lattice Eagle Sculpture',
-    category: 'sculptures',
-    categoryLabel: 'Sculptures & Desk Art',
-    priceLabel: '$29',
-    printTime: '14 hrs print',
-    partsCount: 'Single organic print',
-    material: 'Silk Silver PLA',
-    ageRange: 'Ages 8+',
-    shortDescription:
-      'An airy, lightweight soaring eagle perched on a twisted Voronoi branch. Looks like futuristic woven metal while weighing less than a baseball.',
-    story:
-      'Built to test how thin 3D-printed lattice struts can be without supports. Sunlight shines right through the wings on a desk or bookshelf.',
-    imageUrl: '/assets/aistudio/106357_cbaa4b04.jpg',
-    defaultColorId: 'silk-silver',
-    featured: true,
-  },
-  {
-    id: 'skydart-glider',
-    title: 'SkyDart Snap-Fit Glider Plane',
-    category: 'planes',
-    categoryLabel: 'Planes & Flyers',
-    priceLabel: '$16',
-    printTime: '3.5 hrs print',
-    partsCount: '5 snap-fit pieces',
-    material: 'Lightweight Matte PLA',
-    ageRange: 'Ages 5–13',
-    shortDescription:
-      'Sleek swept-wing stunt plane with snap-lock tail fins and a balanced nose cone designed for long indoor glides or desk display.',
-    story:
-      'Leo tested 9 different wing angles in his backyard before locking in the final dihedral curve that glides smoothly across a whole living room.',
-    svgVariant: 'skydart-plane',
-    defaultColorId: 'cobalt-blue',
-    featured: true,
-  },
-  {
-    id: 'turboprop-explorer',
-    title: 'TurboProp Twin-Engine Plane',
-    category: 'planes',
-    categoryLabel: 'Planes & Flyers',
-    priceLabel: '$22',
-    printTime: '6 hrs print',
-    partsCount: '9 moving parts',
-    material: 'Tough Dual-Color PLA',
-    ageRange: 'Ages 6–14',
-    shortDescription:
-      'Chunky cargo explorer plane with free-spinning twin propellers, rolling landing gear wheels, and a custom name slot on the fuselage.',
-    story:
-      'Designed so every wheel and propeller spins right off the build plate with zero glue required.',
-    svgVariant: 'turboprop-plane',
-    defaultColorId: 'sunny-yellow',
-  },
-  {
-    id: 'pocket-gear-cube',
-    title: 'Pocket Gear-Maze Fidget Cube',
-    category: 'games',
-    categoryLabel: 'Games & Puzzles',
-    priceLabel: '$14',
-    printTime: '4.5 hrs print',
-    partsCount: 'Print-in-place gears',
-    material: 'Smooth Silk & Matte PLA',
-    ageRange: 'Ages 6+',
-    shortDescription:
-      'Turn one corner gear and all six interlocking faces spin together while guiding a captive bead around the recessed maze track.',
-    story:
-      'A backpack favorite at school—compact enough for one hand, loud-click free, and super satisfying to spin.',
-    svgVariant: 'gear-cube',
-    defaultColorId: 'mint-green',
-  },
-  {
-    id: 'flexi-rocket-ship',
-    title: 'Articulated Flexi Space Rocket',
-    category: 'planes',
-    categoryLabel: 'Planes & Flyers',
-    priceLabel: '$18',
-    printTime: '4 hrs print',
-    partsCount: '7 bendable segments',
-    material: 'Bright Multi-Tone PLA',
-    ageRange: 'Ages 4–12',
-    shortDescription:
-      'Wiggly, poseable rocket ship with articulated booster rings and a removable nose capsule that doubles as a secret tiny treasure stash.',
-    story:
-      'Printed flat in one piece so the hidden chain links flex as soon as it cools on the magnetic bed.',
-    svgVariant: 'flexi-rocket',
-    defaultColorId: 'toy-red',
   },
   {
     id: 'oreo-ratchet-spinner',
