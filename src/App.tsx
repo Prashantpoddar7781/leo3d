@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { PageId, ProductItem } from './data/catalog';
+import { PRODUCTS, PageId, ProductItem } from './data/catalog';
 import { HomePage } from './pages/HomePage';
 import { ProductsPage } from './pages/ProductsPage';
 import { BehindTheScenesPage } from './pages/BehindTheScenesPage';
@@ -13,6 +13,24 @@ import { AboutPage } from './pages/AboutPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CustomOrderModal } from './components/CustomOrderModal';
+import { AdminAuthModal } from './components/AdminAuthModal';
+import { AdminDashboardModal } from './components/AdminDashboardModal';
+
+const STORAGE_KEY = 'leo3d_products_v1';
+
+const loadSavedProducts = (): ProductItem[] => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return PRODUCTS;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      return parsed;
+    }
+  } catch {
+    // Fall back to default catalog
+  }
+  return PRODUCTS;
+};
 
 const NAV_ITEMS: Array<{ id: PageId; label: string; activeColor: string }> = [
   { id: 'home', label: 'Home', activeColor: 'text-indigo-600 bg-indigo-50/90' },
@@ -23,17 +41,54 @@ const NAV_ITEMS: Array<{ id: PageId; label: string; activeColor: string }> = [
 ];
 
 export default function App() {
+  const [products, setProducts] = useState<ProductItem[]>(loadSavedProducts);
   const [activePage, setActivePage] = useState<PageId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [orderInitialProject, setOrderInitialProject] = useState<string | undefined>(undefined);
   const [orderInitialColor, setOrderInitialColor] = useState<string | undefined>(undefined);
+  const [adminAuthOpen, setAdminAuthOpen] = useState(false);
+  const [adminDashboardOpen, setAdminDashboardOpen] = useState(false);
+
+  const brandTapTimesRef = useRef<number[]>([]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [products]);
 
   const navigateTo = (page: PageId) => {
     setActivePage(page);
     setMobileMenuOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBrandClick = () => {
+    const now = Date.now();
+    const recent = brandTapTimesRef.current.filter((t) => now - t < 1600);
+    recent.push(now);
+    brandTapTimesRef.current = recent;
+
+    if (recent.length >= 3) {
+      brandTapTimesRef.current = [];
+      setAdminAuthOpen(true);
+      return;
+    }
+
+    navigateTo('home');
+  };
+
+  const handleResetDefaults = () => {
+    setProducts(PRODUCTS);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Ignore
+    }
   };
 
   const openCustomOrder = (projectTitle?: string, colorId?: string) => {
@@ -51,10 +106,10 @@ export default function App() {
         <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-amber-400 to-rose-500" />
 
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-8">
-          {/* Zone 1: Single-line Brand Wordmark */}
+          {/* Zone 1: Single-line Brand Wordmark (3 rapid clicks opens Admin prompt) */}
           <button
             type="button"
-            onClick={() => navigateTo('home')}
+            onClick={handleBrandClick}
             className="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2"
           >
             <span className="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-indigo-600 to-amber-400 shrink-0" />
@@ -128,6 +183,7 @@ export default function App() {
       <main className="flex-1">
         {activePage === 'home' && (
           <HomePage
+            products={products}
             onNavigate={navigateTo}
             onSelectProduct={setSelectedProduct}
             onOpenCustomOrder={openCustomOrder}
@@ -135,6 +191,7 @@ export default function App() {
         )}
         {activePage === 'products' && (
           <ProductsPage
+            products={products}
             onSelectProduct={setSelectedProduct}
             onOpenCustomOrder={openCustomOrder}
           />
@@ -152,7 +209,7 @@ export default function App() {
           />
         )}
         {activePage === 'reviews' && (
-          <ReviewsPage onOpenCustomOrder={() => openCustomOrder()} />
+          <ReviewsPage products={products} onOpenCustomOrder={() => openCustomOrder()} />
         )}
       </main>
 
@@ -193,6 +250,23 @@ export default function App() {
         initialProject={orderInitialProject}
         initialColorId={orderInitialColor}
         onClose={() => setOrderModalOpen(false)}
+      />
+
+      <AdminAuthModal
+        isOpen={adminAuthOpen}
+        onClose={() => setAdminAuthOpen(false)}
+        onAuthenticated={() => {
+          setAdminAuthOpen(false);
+          setAdminDashboardOpen(true);
+        }}
+      />
+
+      <AdminDashboardModal
+        isOpen={adminDashboardOpen}
+        products={products}
+        onUpdateProducts={setProducts}
+        onResetDefaults={handleResetDefaults}
+        onClose={() => setAdminDashboardOpen(false)}
       />
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, Check } from 'lucide-react';
-import { FILAMENT_COLORS, ProductItem } from '../data/catalog';
+import { X } from 'lucide-react';
+import { ProductItem } from '../data/catalog';
 import { ProductVisual } from './ProductVisual';
 
 interface ProductDetailModalProps {
@@ -14,14 +14,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   onClose,
   onOrderProduct,
 }) => {
-  const [selectedColorId, setSelectedColorId] = useState<string>(
-    product?.defaultColorId || 'toy-red'
-  );
   const [galleryIndex, setGalleryIndex] = useState(0);
 
   useEffect(() => {
     if (product) {
-      setSelectedColorId(product.defaultColorId);
       setGalleryIndex(0);
     }
   }, [product]);
@@ -37,8 +33,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
   if (!product) return null;
 
-  const activeColor =
-    FILAMENT_COLORS.find((c) => c.id === selectedColorId) || FILAMENT_COLORS[0];
+  const photos =
+    product.gallery && product.gallery.length > 0
+      ? product.gallery
+      : product.imageUrl
+        ? [product.imageUrl]
+        : [];
+  const activePhoto = photos[galleryIndex] || product.imageUrl;
 
   return (
     <div
@@ -79,18 +80,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
         <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2">
           <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
             <ProductVisual
-              product={
-                product.gallery && product.gallery[galleryIndex]
-                  ? { ...product, imageUrl: product.gallery[galleryIndex] }
-                  : product
-              }
-              selectedColorId={selectedColorId}
+              product={activePhoto ? { ...product, imageUrl: activePhoto } : product}
+              selectedColorId={product.defaultColorId}
             />
-            {product.gallery && product.gallery.length > 1 && (
+            {photos.length > 1 && (
               <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-slate-950/65 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
-                {product.gallery.map((img, idx) => (
+                {photos.map((img, idx) => (
                   <button
-                    key={img}
+                    key={`${img}-${idx}`}
                     type="button"
                     onClick={() => setGalleryIndex(idx)}
                     aria-label={`View photo ${idx + 1}`}
@@ -119,45 +116,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                   {product.story}
                 </p>
               </div>
-
-              <div className="grid grid-cols-2 gap-2.5 text-xs text-slate-700 mb-4 tabular-nums">
-                <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-                  <span className="block text-slate-500 font-medium">Print Time</span>
-                  <span className="font-bold text-slate-900">{product.printTime}</span>
-                </div>
-                <div className="p-3 rounded-xl border border-slate-200 bg-slate-50/70">
-                  <span className="block text-slate-500 font-medium">Build</span>
-                  <span className="font-bold text-slate-900">{product.partsCount}</span>
-                </div>
-              </div>
-
-              <div>
-                <p className="text-xs font-semibold text-slate-700 mb-2">
-                  Preview Filament Color:{' '}
-                  <span className="text-indigo-600 font-bold">{activeColor.name}</span>
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {FILAMENT_COLORS.map((color) => {
-                    const active = color.id === selectedColorId;
-                    return (
-                      <button
-                        key={color.id}
-                        type="button"
-                        onClick={() => setSelectedColorId(color.id)}
-                        aria-label={`Select ${color.name}`}
-                        className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all cursor-pointer ${
-                          active
-                            ? 'border-slate-900 ring-2 ring-slate-900/20 scale-105 shadow-sm'
-                            : 'border-white ring-1 ring-slate-200 hover:scale-105'
-                        }`}
-                        style={{ backgroundColor: color.hex }}
-                      >
-                        {active && <Check className="w-4 h-4 text-white drop-shadow" />}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
 
             <div className="flex items-center justify-between gap-4 pt-4 border-t border-slate-100">
@@ -171,7 +129,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => onOrderProduct(product.title, selectedColorId)}
+                onClick={() => onOrderProduct(product.title, product.defaultColorId)}
                 className="px-5 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-600/20 text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all cursor-pointer whitespace-nowrap"
               >
                 Order Custom Print

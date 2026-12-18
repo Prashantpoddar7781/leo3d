@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { Star, CheckCircle2 } from 'lucide-react';
-import { INITIAL_REVIEWS, PRODUCTS, ReviewItem } from '../data/catalog';
+import { INITIAL_REVIEWS, ProductItem, ReviewItem } from '../data/catalog';
 
 interface ReviewsPageProps {
+  products: ProductItem[];
   onOpenCustomOrder: () => void;
 }
 
@@ -13,11 +14,11 @@ const REVIEW_THEMES = [
   { bg: 'bg-gradient-to-br from-rose-50/70 via-white to-pink-50/50 border-rose-200/80', accent: 'bg-gradient-to-r from-rose-500 to-pink-500' },
 ];
 
-export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) => {
+export const ReviewsPage: React.FC<ReviewsPageProps> = ({ products, onOpenCustomOrder }) => {
   const [reviews, setReviews] = useState<ReviewItem[]>(INITIAL_REVIEWS);
   const [authorName, setAuthorName] = useState('');
   const [role, setRole] = useState('');
-  const [productBought, setProductBought] = useState(PRODUCTS[0].title);
+  const [productBought, setProductBought] = useState(products[0]?.title || '');
   const [rating, setRating] = useState(5);
   const [quote, setQuote] = useState('');
   const [justPosted, setJustPosted] = useState(false);
@@ -169,7 +170,7 @@ export const ReviewsPage: React.FC<ReviewsPageProps> = ({ onOpenCustomOrder }) =
                 onChange={(e) => setProductBought(e.target.value)}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
               >
-                {PRODUCTS.map((p) => (
+                {products.map((p) => (
                   <option key={p.id} value={p.title}>
                     {p.title}
                   </option>

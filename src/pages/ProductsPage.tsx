@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { FILAMENT_COLORS, PRODUCTS, ProductCategory, ProductItem } from '../data/catalog';
+import { FILAMENT_COLORS, ProductCategory, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
 import { MarbleRunGame } from '../components/MarbleRunGame';
 
 interface ProductsPageProps {
+  products: ProductItem[];
   onSelectProduct: (product: ProductItem) => void;
   onOpenCustomOrder: (projectTitle?: string, colorId?: string) => void;
 }
@@ -50,6 +51,7 @@ const CARD_ACCENTS = [
 ];
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({
+  products,
   onSelectProduct,
   onOpenCustomOrder,
 }) => {
@@ -57,7 +59,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [cardColors, setCardColors] = useState<Record<string, string>>({});
 
   const visibleProducts =
-    filter === 'all' ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
+    filter === 'all' ? products : products.filter((p) => p.category === filter);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-10 pb-16 sm:pb-20 space-y-8 sm:space-y-14">
@@ -152,7 +154,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5 ${accent.badge}`}>
-                      {product.categoryLabel} · {product.printTime}
+                      {product.categoryLabel} · {product.ageRange}
                     </span>
                     <h3
                       onClick={() => onSelectProduct(product)}

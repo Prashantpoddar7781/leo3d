@@ -1,9 +1,10 @@
 import React from 'react';
 import { ArrowRight, Gamepad2, Film, Star, Plane, Sparkles, Palette, Layers } from 'lucide-react';
-import { INITIAL_REVIEWS, PRODUCTS, PageId, ProductItem } from '../data/catalog';
+import { INITIAL_REVIEWS, PageId, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
 
 interface HomePageProps {
+  products: ProductItem[];
   onNavigate: (page: PageId) => void;
   onSelectProduct: (product: ProductItem) => void;
   onOpenCustomOrder: (projectTitle?: string) => void;
@@ -71,11 +72,13 @@ const CARD_THEMES = [
 ];
 
 export const HomePage: React.FC<HomePageProps> = ({
+  products,
   onNavigate,
   onSelectProduct,
   onOpenCustomOrder,
 }) => {
-  const featuredProducts = PRODUCTS.slice(0, 3);
+  const featuredList = products.filter((p) => p.featured);
+  const featuredProducts = (featuredList.length > 0 ? featuredList : products).slice(0, 3);
   const featuredReview = INITIAL_REVIEWS[0];
 
   return (
@@ -280,7 +283,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigate('products')}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-full bg-white border border-slate-300 shadow-sm text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer"
           >
-            See all {PRODUCTS.length} models &amp; play the game
+            See all {products.length} models &amp; play the game
             <ArrowRight className="w-4 h-4 text-indigo-600" />
           </button>
         </div>
@@ -301,7 +304,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border mb-1.5 ${theme.badge}`}>
-                      {product.categoryLabel} · {product.printTime}
+                      {product.categoryLabel} · {product.ageRange}
                     </span>
                     <h3 className="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
                       {product.title}
