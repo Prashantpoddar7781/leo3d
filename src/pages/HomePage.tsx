@@ -280,7 +280,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             onClick={() => onNavigate('products')}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[42px] rounded-full bg-white border border-slate-300 shadow-sm text-xs sm:text-sm font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer"
           >
-            See all 6 models &amp; play the game
+            See all {PRODUCTS.length} models &amp; play the game
             <ArrowRight className="w-4 h-4 text-indigo-600" />
           </button>
         </div>

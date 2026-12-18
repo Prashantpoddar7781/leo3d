@@ -11,6 +11,8 @@ interface CustomOrderModalProps {
 
 const PROJECT_OPTIONS = [
   'Custom Motorized Marble Run Game',
+  'Custom Fidget / Articulated Toy',
+  'Custom Name Clicker Keychain',
   'SkyDart or Custom 3D Plane',
   'Voronoi Sculpture / Desk Art',
   'Pocket Gear-Maze Fidget Cube',

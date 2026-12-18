@@ -17,10 +17,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
   const [selectedColorId, setSelectedColorId] = useState<string>(
     product?.defaultColorId || 'toy-red'
   );
+  const [galleryIndex, setGalleryIndex] = useState(0);
 
   useEffect(() => {
     if (product) {
       setSelectedColorId(product.defaultColorId);
+      setGalleryIndex(0);
     }
   }, [product]);
 
@@ -75,8 +77,34 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
 
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto grid grid-cols-1 md:grid-cols-2">
-          <div className="aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
-            <ProductVisual product={product} selectedColorId={selectedColorId} />
+          <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[360px] bg-slate-50 border-b md:border-b-0 md:border-r border-slate-100">
+            <ProductVisual
+              product={
+                product.gallery && product.gallery[galleryIndex]
+                  ? { ...product, imageUrl: product.gallery[galleryIndex] }
+                  : product
+              }
+              selectedColorId={selectedColorId}
+            />
+            {product.gallery && product.gallery.length > 1 && (
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-slate-950/65 backdrop-blur-sm px-2.5 py-1.5 rounded-full">
+                {product.gallery.map((img, idx) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setGalleryIndex(idx)}
+                    aria-label={`View photo ${idx + 1}`}
+                    className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                      galleryIndex === idx
+                        ? 'bg-white text-slate-950'
+                        : 'text-white/80 hover:text-white'
+                    }`}
+                  >
+                    Photo {idx + 1}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="p-5 sm:p-6 flex flex-col justify-between gap-5">

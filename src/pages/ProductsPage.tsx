@@ -10,6 +10,7 @@ interface ProductsPageProps {
 
 const CATEGORIES: Array<{ id: ProductCategory; label: string; activeBg: string }> = [
   { id: 'all', label: 'All Creations', activeBg: 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white border-transparent shadow-sm shadow-indigo-600/20' },
+  { id: 'fidgets', label: 'Fidgets & Toys', activeBg: 'bg-gradient-to-r from-violet-600 to-fuchsia-500 text-white border-transparent shadow-sm shadow-violet-600/20' },
   { id: 'games', label: 'Games & Puzzles', activeBg: 'bg-gradient-to-r from-rose-600 to-pink-500 text-white border-transparent shadow-sm shadow-rose-600/20' },
   { id: 'planes', label: 'Planes & Flyers', activeBg: 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border-transparent shadow-sm shadow-amber-500/20' },
   { id: 'sculptures', label: 'Sculptures & Art', activeBg: 'bg-gradient-to-r from-emerald-600 to-teal-500 text-white border-transparent shadow-sm shadow-emerald-600/20' },
