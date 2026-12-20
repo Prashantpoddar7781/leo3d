@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   X,
   Plus,
@@ -75,7 +75,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [statusMessage, setStatusMessage] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const [mobileView, setMobileView] = useState<'list' | 'editor'>('list');
-  const openedAtRef = React.useRef(0);
+  const openedAtRef = useRef(0);
+  const saveLockRef = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -133,21 +134,40 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     setTimeout(() => setStatusMessage(''), 3000);
   };
 
-  const handleSave = (e: React.FormEvent) => {
-    e.preventDefault();
+  const normalizePrice = (raw: string): string => {
+    const trimmed = raw.trim();
+    if (!trimmed) return '₹1,380';
+    if (trimmed.includes('₹')) return trimmed;
+    const amount = Number(trimmed.replace(/[^0-9.]/g, ''));
+    if (!Number.isFinite(amount) || amount <= 0) return trimmed;
+    const rupees = trimmed.includes('$') ? amount * 92 : amount;
+    return `₹${Math.round(rupees).toLocaleString('en-IN')}`;
+  };
+
+  const saveDraft = () => {
+    const now = Date.now();
+    if (now - saveLockRef.current < 500) return;
+    saveLockRef.current = now;
     if (!draft) return;
+
+    const title = draft.title.trim();
+    const shortDescription = draft.shortDescription.trim();
+    if (!title || !shortDescription) {
+      showToast('Add a product name and description before saving.');
+      return;
+    }
 
     const categoryLabel =
       draft.category === 'games' ? 'Games & Puzzles' : 'Fidgets & Toys';
 
     const updated: ProductItem = {
       ...draft,
-      title: draft.title.trim() || 'Untitled 3D Model',
-      priceLabel: draft.priceLabel.trim() || '$15',
+      title,
+      priceLabel: normalizePrice(draft.priceLabel),
       categoryLabel,
       ageRange: draft.ageRange.trim() || 'Ages 6+',
       material: draft.material.trim() || 'Kid-Safe PLA',
-      shortDescription: draft.shortDescription.trim(),
+      shortDescription,
       story: draft.story.trim(),
       imageUrl: photos[0] || undefined,
       gallery: photos.length > 0 ? photos : undefined,
@@ -163,6 +183,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     showToast('Saved! Changes are live on the website.');
   };
 
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    saveDraft();
+  };
+
   const handleAddNew = () => {
     const newId = `product-${Date.now()}`;
     const newItem: ProductItem = {
@@ -170,7 +195,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       title: 'New 3D Printed Toy',
       category: 'fidgets',
       categoryLabel: 'Fidgets & Toys',
-      priceLabel: '$15',
+      priceLabel: '₹1,380',
       printTime: '',
       partsCount: '',
       material: 'Kid-Safe PLA',
@@ -335,7 +360,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               </button>
             </div>
 
-            <div className="admin-pane-scroll h-0 min-h-0 flex-1 overflow-y-auto overscroll-contain touch-pan-y p-2.5 space-y-1.5">
+            <div className="admin-pane-scroll h-0 min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 space-y-1.5">
               {products.map((item) => {
                 const isSelected = item.id === draft?.id;
                 const thumb = item.gallery?.[0] || item.imageUrl;
@@ -390,7 +415,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
           {/* Right Product Editor */}
           <div
-            className={`admin-pane-scroll lg:col-span-8 h-full min-h-0 max-h-full overflow-y-auto overscroll-contain touch-pan-y p-4 sm:p-6 ${
+            className={`admin-pane-scroll lg:col-span-8 h-full min-h-0 max-h-full overflow-y-auto overscroll-contain p-4 sm:p-6 pb-24 ${
               mobileView === 'editor' ? 'block' : 'hidden lg:block'
             }`}
           >
@@ -402,15 +427,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
               <ArrowLeft className="w-4 h-4 text-indigo-600" />
               Back to All Products ({products.length})
             </button>
-            {statusMessage && (
-              <div className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{statusMessage}</span>
-              </div>
-            )}
-
             {draft ? (
-              <form onSubmit={handleSave} className="space-y-5">
+              <form onSubmit={handleSave} noValidate className="space-y-5">
                 <div className="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 shadow-xs space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
                     <h3 className="text-base font-extrabold text-slate-900">
@@ -453,7 +471,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           required
                           value={draft.priceLabel}
                           onChange={(e) => setDraft({ ...draft, priceLabel: e.target.value })}
-                          placeholder="$15"
+                          placeholder="₹1,380"
                           className="w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
                         />
                       </div>
@@ -626,24 +644,42 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   )}
                 </div>
 
-                {/* Save Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                {/* Save Action Bar — stays on screen so a phone tap can reach it */}
+                <div className="sticky bottom-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-[#FAF9F6]/95 border-t border-slate-200 space-y-2">
+                {statusMessage && (
+                  <div className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
+                    statusMessage.startsWith('Add a product')
+                      ? 'bg-rose-50 border-rose-200 text-rose-800'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  }`}>
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${statusMessage.startsWith('Add a product') ? 'text-rose-600' : 'text-emerald-600'}`} />
+                    <span>{statusMessage}</span>
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => handleDeleteProduct(draft.id)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer touch-manipulation"
                   >
                     <Trash2 className="w-4 h-4" />
                     Delete Product
                   </button>
 
                   <button
-                    type="submit"
-                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 hover:brightness-105 cursor-pointer"
+                    type="button"
+                    onPointerUp={(event) => {
+                      if (event.pointerType === 'mouse') return;
+                      event.preventDefault();
+                      saveDraft();
+                    }}
+                    onClick={() => saveDraft()}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 hover:brightness-105 cursor-pointer touch-manipulation"
                   >
                     <Save className="w-4 h-4" />
                     Save Changes
                   </button>
+                </div>
                 </div>
               </form>
             ) : (

@@ -18,6 +18,9 @@ import { AdminDashboardModal } from './components/AdminDashboardModal';
 
 const STORAGE_KEY = 'leo3d_products_v2';
 const FEATURED_SYNC_KEY = 'leo3d_home_featured_v1';
+const INR_SYNC_KEY = 'leo3d_prices_inr_v1';
+const NAME_SYNC_KEY = 'leo3d_name_reyansh_v1';
+const USD_TO_INR = 92;
 
 const HOME_FEATURED_IDS = new Set([
   'articulated-pokeball-fidget',
@@ -25,10 +28,72 @@ const HOME_FEATURED_IDS = new Set([
   'gear-shifter-fidget',
 ]);
 
+const DEFAULT_INR_PRICES: Record<string, string> = {
+  'marble-run-deluxe': '₹3,500',
+  'oreo-ratchet-spinner': '₹1,100',
+  'articulated-pokeball-fidget': '₹1,380',
+  'articulated-octopus': '₹1,290',
+  'sensory-infinity-cube': '₹1,290',
+  'custom-name-clicker-keychain': '₹1,100',
+  'articulated-shark': '₹1,380',
+  'gear-shifter-fidget': '₹1,200',
+  'spiral-twist-fidget': '₹1,010',
+  'twisty-star-fidget': '₹1,200',
+  'expandable-wand': '₹1,470',
+  'classic-infinity-cube': '₹1,010',
+};
+
+const formatInr = (amount: number): string =>
+  `₹${Math.round(amount).toLocaleString('en-IN')}`;
+
+const ORIGINAL_USD: Record<string, number> = {
+  'marble-run-deluxe': 38,
+  'oreo-ratchet-spinner': 12,
+  'articulated-pokeball-fidget': 15,
+  'articulated-octopus': 14,
+  'sensory-infinity-cube': 14,
+  'custom-name-clicker-keychain': 12,
+  'articulated-shark': 15,
+  'gear-shifter-fidget': 13,
+  'spiral-twist-fidget': 11,
+  'twisty-star-fidget': 13,
+  'expandable-wand': 16,
+  'classic-infinity-cube': 11,
+};
+
+const toInrPrice = (product: ProductItem): string => {
+  if (product.priceLabel.includes('₹')) return product.priceLabel;
+  const amount = Number(product.priceLabel.replace(/[^0-9.]/g, ''));
+  if (!Number.isFinite(amount) || amount <= 0) return product.priceLabel;
+  if (
+    product.priceLabel.includes('$') &&
+    DEFAULT_INR_PRICES[product.id] &&
+    ORIGINAL_USD[product.id] === amount
+  ) {
+    return DEFAULT_INR_PRICES[product.id];
+  }
+  const rupees = product.priceLabel.includes('$') || amount < 100 ? amount * USD_TO_INR : amount;
+  return formatInr(rupees);
+};
+
 const withHomeFeatured = (list: ProductItem[]): ProductItem[] =>
   list.map((product) => ({
     ...product,
     featured: HOME_FEATURED_IDS.has(product.id),
+  }));
+
+const withInrPrices = (list: ProductItem[]): ProductItem[] =>
+  list.map((product) => ({
+    ...product,
+    priceLabel: toInrPrice(product),
+  }));
+
+const withReyanshName = (list: ProductItem[]): ProductItem[] =>
+  list.map((product) => ({
+    ...product,
+    title: product.title.replace(/Leo/g, 'Reyansh'),
+    shortDescription: product.shortDescription.replace(/Leo/g, 'Reyansh'),
+    story: product.story.replace(/Leo/g, 'Reyansh'),
   }));
 
 const loadSavedProducts = (): ProductItem[] => {
@@ -45,6 +110,14 @@ const loadSavedProducts = (): ProductItem[] => {
     if (!localStorage.getItem(FEATURED_SYNC_KEY)) {
       list = withHomeFeatured(list);
       localStorage.setItem(FEATURED_SYNC_KEY, '1');
+    }
+    if (!localStorage.getItem(INR_SYNC_KEY)) {
+      list = withInrPrices(list);
+      localStorage.setItem(INR_SYNC_KEY, '1');
+    }
+    if (!localStorage.getItem(NAME_SYNC_KEY)) {
+      list = withReyanshName(list);
+      localStorage.setItem(NAME_SYNC_KEY, '1');
     }
     return list;
   } catch {
