@@ -52,9 +52,15 @@ const readLocal = () => {
 
 const readBlob = async () => {
   const { get } = await import('@vercel/blob');
-  const result = await get(BLOB_PATH, { access: 'private', useCache: false });
-  if (!result || result.statusCode !== 200 || !result.stream) return null;
-  return JSON.parse(await new Response(result.stream).text());
+  try {
+    const result = await get(BLOB_PATH, { access: 'public', useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) return null;
+    return JSON.parse(await new Response(result.stream).text());
+  } catch (error) {
+    const message = String(error?.message || error);
+    if (/not found|404/i.test(message)) return null;
+    throw error;
+  }
 };
 
 const readShared = async () => {
@@ -86,7 +92,7 @@ const writeBlob = async (body, overwrite) => {
   const { put } = await import('@vercel/blob');
   try {
     await put(BLOB_PATH, body, {
-      access: 'private',
+      access: 'public',
       addRandomSuffix: false,
       allowOverwrite: overwrite,
       contentType: 'application/json',
