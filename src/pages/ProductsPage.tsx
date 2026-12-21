@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FILAMENT_COLORS, ProductCategory, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
+import { productDemoVideo } from '../data/productDemos';
 import { MarbleRunGame } from '../components/MarbleRunGame';
 
 interface ProductsPageProps {
@@ -146,7 +147,9 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                 <div className={`h-1.5 w-full ${accent.strip}`} />
                 <div
                   onClick={() => onSelectProduct(product)}
-                  className="h-40 sm:h-44 overflow-hidden cursor-pointer border-b border-slate-100/80"
+                  className={`${
+                    productDemoVideo(product.id) ? 'h-64 sm:h-72' : 'h-40 sm:h-44'
+                  } overflow-hidden cursor-pointer border-b border-slate-100/80`}
                 >
                   <ProductVisual product={product} selectedColorId={activeColorId} />
                 </div>

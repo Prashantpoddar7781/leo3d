@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FILAMENT_COLORS, ProductItem } from '../data/catalog';
+import { productDemoVideo } from '../data/productDemos';
 import { Box } from 'lucide-react';
 
 interface ProductVisualProps {
@@ -8,20 +9,111 @@ interface ProductVisualProps {
   className?: string;
 }
 
+const canHoverPlay = () =>
+  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+const prefersReducedMotion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const ProductVisual: React.FC<ProductVisualProps> = ({
   product,
   selectedColorId,
   className = '',
 }) => {
   const [imgError, setImgError] = useState(false);
+  const [demoPlaying, setDemoPlaying] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const demoSrc = productDemoVideo(product.id);
 
   const activeColor =
     FILAMENT_COLORS.find((c) => c.id === (selectedColorId || product.defaultColorId)) ||
     FILAMENT_COLORS[0];
 
+  useEffect(() => {
+    setImgError(false);
+    setDemoPlaying(false);
+  }, [product.id, product.imageUrl]);
+
+  useEffect(() => {
+    if (!demoSrc) return;
+    const root = rootRef.current;
+    const video = videoRef.current;
+    if (!root || !video) return;
+
+    const card = root.closest('article') ?? root;
+    let hovering = false;
+    let inView = false;
+
+    const stopDemo = () => {
+      video.pause();
+      video.currentTime = 0;
+      setDemoPlaying(false);
+    };
+
+    const syncPlayback = () => {
+      if (prefersReducedMotion() || document.hidden) {
+        stopDemo();
+        return;
+      }
+      const shouldPlay = canHoverPlay() ? hovering : inView;
+      if (!shouldPlay) {
+        stopDemo();
+        return;
+      }
+      video.muted = true;
+      const playAttempt = video.play();
+      if (playAttempt) {
+        playAttempt
+          .then(() => setDemoPlaying(true))
+          .catch(() => setDemoPlaying(false));
+      } else {
+        setDemoPlaying(true);
+      }
+    };
+
+    const onPointerEnter = () => {
+      hovering = true;
+      syncPlayback();
+    };
+    const onPointerLeave = () => {
+      hovering = false;
+      syncPlayback();
+    };
+    const onVisibility = () => syncPlayback();
+
+    card.addEventListener('pointerenter', onPointerEnter);
+    card.addEventListener('pointerleave', onPointerLeave);
+    card.addEventListener('mouseenter', onPointerEnter);
+    card.addEventListener('mouseleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.55);
+        syncPlayback();
+      },
+      { threshold: [0, 0.55, 0.75] },
+    );
+    observer.observe(root);
+
+    return () => {
+      card.removeEventListener('pointerenter', onPointerEnter);
+      card.removeEventListener('pointerleave', onPointerLeave);
+      card.removeEventListener('mouseenter', onPointerEnter);
+      card.removeEventListener('mouseleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+      observer.disconnect();
+      video.pause();
+    };
+  }, [demoSrc, product.id]);
+
   if (product.imageUrl && !imgError) {
     return (
-      <div className={`relative w-full h-full overflow-hidden bg-slate-100 ${className}`}>
+      <div
+        ref={rootRef}
+        className={`relative w-full h-full overflow-hidden bg-slate-100 ${className}`}
+      >
         <img
           src={product.imageUrl}
           alt={product.title}
@@ -29,8 +121,25 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
+            demoPlaying ? 'opacity-0' : 'opacity-100'
+          }`}
         />
+        {demoSrc && (
+          <video
+            ref={videoRef}
+            src={demoSrc}
+            muted
+            playsInline
+            loop
+            preload="metadata"
+            poster={product.imageUrl}
+            aria-hidden="true"
+            className={`absolute inset-0 w-full h-full object-contain bg-slate-950 pointer-events-none transition-opacity duration-200 ${
+              demoPlaying ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        )}
       </div>
     );
   }

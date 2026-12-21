@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, Gamepad2, Film, Star, Plane, Sparkles, Palette, Layers } from 'lucide-react';
 import { INITIAL_REVIEWS, PageId, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
+import { productDemoVideo } from '../data/productDemos';
 
 interface HomePageProps {
   products: ProductItem[];
@@ -298,7 +299,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className={`group rounded-2xl border ${theme.border} ${theme.shadow} ${theme.cardBg} overflow-hidden flex flex-col cursor-pointer hover:-translate-y-1 transition-all duration-300`}
               >
                 <div className={`h-1.5 w-full ${theme.strip}`} />
-                <div className="h-40 sm:h-44 overflow-hidden border-b border-slate-100/80">
+                <div
+                  className={`${
+                    productDemoVideo(product.id) ? 'h-64 sm:h-72' : 'h-40 sm:h-44'
+                  } overflow-hidden border-b border-slate-100/80`}
+                >
                   <ProductVisual product={product} />
                 </div>
                 <div className="p-4 flex-1 flex flex-col justify-between gap-3">
