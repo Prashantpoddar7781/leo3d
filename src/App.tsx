@@ -15,6 +15,7 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { CustomOrderModal } from './components/CustomOrderModal';
 import { AdminAuthModal } from './components/AdminAuthModal';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
+import { CatalogSnapshot, fetchSharedCatalog, publishSharedCatalog } from './catalogSync';
 
 const STORAGE_KEY = 'leo3d_products_v2';
 const FEATURED_SYNC_KEY = 'leo3d_home_featured_v1';
@@ -179,6 +180,30 @@ export default function App() {
 
   const brandTapTimesRef = useRef<number[]>([]);
   const brandTouchCountedRef = useRef(false);
+  const updatedAtRef = useRef(0);
+  const publishingRef = useRef(false);
+  const adminOpenRef = useRef(false);
+
+  const adoptSnapshot = (snapshot: CatalogSnapshot) => {
+    updatedAtRef.current = snapshot.updatedAt;
+    setProducts(withCatalogPhotos(snapshot.products));
+  };
+
+  const publishProducts = async (next: ProductItem[]) => {
+    publishingRef.current = true;
+    setProducts(next);
+    try {
+      const result = await publishSharedCatalog(next, false);
+      if (result.ok && result.snapshot) {
+        updatedAtRef.current = result.snapshot.updatedAt;
+        return true;
+      }
+      if (result.snapshot) adoptSnapshot(result.snapshot);
+      return false;
+    } finally {
+      publishingRef.current = false;
+    }
+  };
 
   useEffect(() => {
     try {
@@ -186,6 +211,45 @@ export default function App() {
     } catch {
       // Ignore storage quota errors
     }
+  }, [products]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const pullShared = async () => {
+      if (publishingRef.current) return;
+      const remote = await fetchSharedCatalog();
+      if (cancelled || publishingRef.current) return;
+      if (remote.ok && remote.snapshot && remote.snapshot.updatedAt !== updatedAtRef.current) {
+        adoptSnapshot(remote.snapshot);
+      }
+    };
+
+    void pullShared();
+    const intervalId = window.setInterval(() => {
+      if (document.visibilityState !== 'visible' || adminOpenRef.current) return;
+      void pullShared();
+    }, 10000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible' && !adminOpenRef.current) void pullShared();
+    };
+    window.addEventListener('focus', onVisible);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', onVisible);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, []);
+
+  useEffect(() => {
+    setSelectedProduct((current) => {
+      if (!current) return current;
+      const next = products.find((item) => item.id === current.id) || null;
+      if (!next) return null;
+      return JSON.stringify(next) === JSON.stringify(current) ? current : next;
+    });
   }, [products]);
 
   const navigateTo = (page: PageId) => {
@@ -214,14 +278,7 @@ export default function App() {
     }
   };
 
-  const handleResetDefaults = () => {
-    setProducts(PRODUCTS);
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore
-    }
-  };
+  const handleResetDefaults = () => publishProducts(PRODUCTS);
 
   const openCustomOrder = (projectTitle?: string, colorId?: string) => {
     setSelectedProduct(null);
@@ -400,16 +457,28 @@ export default function App() {
         onClose={() => setAdminAuthOpen(false)}
         onAuthenticated={() => {
           setAdminAuthOpen(false);
-          setAdminDashboardOpen(true);
+          void (async () => {
+            adminOpenRef.current = true;
+            if (!publishingRef.current) {
+              const remote = await fetchSharedCatalog();
+              if (remote.ok && remote.snapshot && remote.snapshot.updatedAt !== updatedAtRef.current) {
+                adoptSnapshot(remote.snapshot);
+              }
+            }
+            setAdminDashboardOpen(true);
+          })();
         }}
       />
 
       <AdminDashboardModal
         isOpen={adminDashboardOpen}
         products={products}
-        onUpdateProducts={setProducts}
+        onUpdateProducts={publishProducts}
         onResetDefaults={handleResetDefaults}
-        onClose={() => setAdminDashboardOpen(false)}
+        onClose={() => {
+          adminOpenRef.current = false;
+          setAdminDashboardOpen(false);
+        }}
       />
     </div>
   );

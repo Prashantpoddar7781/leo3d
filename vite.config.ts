@@ -3,10 +3,32 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {handleCatalog} from './api/catalog.js';
 
 export default defineConfig(() => {
   return {
     plugins: [
+      {
+        name: 'shared-catalog-api',
+        configureServer(server) {
+          server.middlewares.use('/api/catalog', async (req, res) => {
+            const chunks: Buffer[] = [];
+            for await (const chunk of req) {
+              chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+            }
+            const pin = req.headers['x-admin-pin'];
+            const result = await handleCatalog(
+              req.method || 'GET',
+              Array.isArray(pin) ? pin[0] : pin,
+              Buffer.concat(chunks).toString('utf8'),
+            );
+            res.statusCode = result.status;
+            res.setHeader('Content-Type', 'application/json; charset=utf-8');
+            res.setHeader('Cache-Control', 'no-store');
+            res.end(JSON.stringify(result.body));
+          });
+        },
+      },
       react(),
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like

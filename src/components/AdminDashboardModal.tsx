@@ -60,8 +60,8 @@ const AdminPhoto: React.FC<{
 interface AdminDashboardModalProps {
   isOpen: boolean;
   products: ProductItem[];
-  onUpdateProducts: (nextProducts: ProductItem[]) => void;
-  onResetDefaults: () => void;
+  onUpdateProducts: (nextProducts: ProductItem[]) => Promise<boolean | void> | boolean | void;
+  onResetDefaults: () => Promise<boolean | void> | boolean | void;
   onClose: () => void;
 }
 
@@ -118,7 +118,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
   const [confirmReset, setConfirmReset] = useState(false);
   const [mobileView, setMobileView] = useState<'list' | 'editor'>('list');
   const openedAtRef = useRef(0);
-  const saveLockRef = useRef(0);
+  const saveLockRef = useRef(false);
+  const saveLockAtRef = useRef(0);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -186,43 +187,56 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     return `₹${Math.round(rupees).toLocaleString('en-IN')}`;
   };
 
-  const saveDraft = () => {
+  const sharedToast = (saved: boolean | void, success: string) => {
+    showToast(
+      saved === false
+        ? 'Saved on this device. The other device could not be updated.'
+        : success,
+    );
+  };
+
+  const saveDraft = async () => {
     const now = Date.now();
-    if (now - saveLockRef.current < 500) return;
-    saveLockRef.current = now;
-    if (!draft) return;
+    if (saveLockRef.current || now - saveLockAtRef.current < 500) return;
+    saveLockRef.current = true;
+    saveLockAtRef.current = now;
+    try {
+      if (!draft) return;
 
-    const title = draft.title.trim();
-    const shortDescription = draft.shortDescription.trim();
-    if (!title || !shortDescription) {
-      showToast('Add a product name and description before saving.');
-      return;
+      const title = draft.title.trim();
+      const shortDescription = draft.shortDescription.trim();
+      if (!title || !shortDescription) {
+        showToast('Add a product name and description before saving.');
+        return;
+      }
+
+      const categoryLabel =
+        draft.category === 'games' ? 'Games & Puzzles' : 'Fidgets & Toys';
+
+      const updated: ProductItem = {
+        ...draft,
+        title,
+        priceLabel: normalizePrice(draft.priceLabel),
+        categoryLabel,
+        ageRange: draft.ageRange.trim() || 'Ages 6+',
+        material: draft.material.trim() || 'Kid-Safe PLA',
+        shortDescription,
+        story: draft.story.trim(),
+        imageUrl: photos[0] || undefined,
+        gallery: photos.length > 0 ? photos : undefined,
+      };
+
+      const exists = products.some((p) => p.id === updated.id);
+      const nextList = exists
+        ? products.map((p) => (p.id === updated.id ? updated : p))
+        : [updated, ...products];
+
+      const saved = await Promise.resolve(onUpdateProducts(nextList));
+      setDraft(updated);
+      sharedToast(saved, 'Saved! Phone and PC will both show this.');
+    } finally {
+      saveLockRef.current = false;
     }
-
-    const categoryLabel =
-      draft.category === 'games' ? 'Games & Puzzles' : 'Fidgets & Toys';
-
-    const updated: ProductItem = {
-      ...draft,
-      title,
-      priceLabel: normalizePrice(draft.priceLabel),
-      categoryLabel,
-      ageRange: draft.ageRange.trim() || 'Ages 6+',
-      material: draft.material.trim() || 'Kid-Safe PLA',
-      shortDescription,
-      story: draft.story.trim(),
-      imageUrl: photos[0] || undefined,
-      gallery: photos.length > 0 ? photos : undefined,
-    };
-
-    const exists = products.some((p) => p.id === updated.id);
-    const nextList = exists
-      ? products.map((p) => (p.id === updated.id ? updated : p))
-      : [updated, ...products];
-
-    onUpdateProducts(nextList);
-    setDraft(updated);
-    showToast('Saved! Changes are live on the website.');
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -230,7 +244,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
     saveDraft();
   };
 
-  const handleAddNew = () => {
+  const handleAddNew = async () => {
     const newId = `product-${Date.now()}`;
     const newItem: ProductItem = {
       id: newId,
@@ -250,22 +264,22 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
       featured: false,
     };
     const nextList = [newItem, ...products];
-    onUpdateProducts(nextList);
+    const saved = await Promise.resolve(onUpdateProducts(nextList));
     setSelectedId(newId);
     setDraft(newItem);
     setPhotos([]);
     setMobileView('editor');
-    showToast('New product created! Add details and photos below.');
+    sharedToast(saved, 'New product created. It will show on both phone and PC.');
   };
 
-  const handleDeleteProduct = (id: string) => {
+  const handleDeleteProduct = async (id: string) => {
     const nextList = products.filter((p) => p.id !== id);
-    onUpdateProducts(nextList);
+    const saved = await Promise.resolve(onUpdateProducts(nextList));
     const fallback = nextList[0] || null;
     setSelectedId(fallback?.id || '');
     setDraft(fallback ? { ...fallback } : null);
     setPhotos(fallback ? getProductPhotos(fallback) : []);
-    showToast('Product removed from catalog.');
+    sharedToast(saved, 'Product removed on both phone and PC.');
   };
 
   const handleUploadPhotos = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -330,7 +344,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 Reyansh&apos;s 3D Lab · Admin Studio
               </h2>
               <p className="text-[11px] text-indigo-200/80">
-                {products.length} products live · Changes update the site immediately
+                {products.length} products live · Saves show on both phone and PC
               </p>
             </div>
           </div>
@@ -342,9 +356,15 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    onResetDefaults();
-                    setConfirmReset(false);
-                    showToast('Catalog reset to defaults.');
+                    void (async () => {
+                      const saved = await Promise.resolve(onResetDefaults());
+                      setConfirmReset(false);
+                      showToast(
+                        saved === false
+                          ? 'Saved on this device. The other device could not be updated.'
+                          : 'Catalog reset on both phone and PC.',
+                      );
+                    })();
                   }}
                   className="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-semibold hover:bg-rose-600 cursor-pointer"
                 >
@@ -682,11 +702,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                 <div className="sticky bottom-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-[#FAF9F6]/95 border-t border-slate-200 space-y-2">
                 {statusMessage && (
                   <div className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
-                    statusMessage.startsWith('Add a product')
+                    statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device')
                       ? 'bg-rose-50 border-rose-200 text-rose-800'
                       : 'bg-emerald-50 border-emerald-200 text-emerald-900'
                   }`}>
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${statusMessage.startsWith('Add a product') ? 'text-rose-600' : 'text-emerald-600'}`} />
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device') ? 'text-rose-600' : 'text-emerald-600'}`} />
                     <span>{statusMessage}</span>
                   </div>
                 )}
