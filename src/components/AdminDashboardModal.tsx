@@ -468,10 +468,11 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
 
           {/* Right Product Editor */}
           <div
-            className={`admin-pane-scroll lg:col-span-8 h-full min-h-0 max-h-full overflow-y-auto overscroll-contain p-4 sm:p-6 pb-24 ${
-              mobileView === 'editor' ? 'block' : 'hidden lg:block'
+            className={`lg:col-span-8 h-full min-h-0 max-h-full flex-col overflow-hidden ${
+              mobileView === 'editor' ? 'flex' : 'hidden lg:flex'
             }`}
           >
+            <div className="admin-pane-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">
             <button
               type="button"
               onClick={() => setMobileView('list')}
@@ -697,44 +698,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                     </div>
                   )}
                 </div>
-
-                {/* Save Action Bar — stays on screen so a phone tap can reach it */}
-                <div className="sticky bottom-0 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 bg-[#FAF9F6]/95 border-t border-slate-200 space-y-2">
-                {statusMessage && (
-                  <div className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
-                    statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device')
-                      ? 'bg-rose-50 border-rose-200 text-rose-800'
-                      : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                  }`}>
-                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device') ? 'text-rose-600' : 'text-emerald-600'}`} />
-                    <span>{statusMessage}</span>
-                  </div>
-                )}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => handleDeleteProduct(draft.id)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 cursor-pointer touch-manipulation"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                    Delete Product
-                  </button>
-
-                  <button
-                    type="button"
-                    onPointerUp={(event) => {
-                      if (event.pointerType === 'mouse') return;
-                      event.preventDefault();
-                      saveDraft();
-                    }}
-                    onClick={() => saveDraft()}
-                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 hover:brightness-105 cursor-pointer touch-manipulation"
-                  >
-                    <Save className="w-4 h-4" />
-                    Save Changes
-                  </button>
-                </div>
-                </div>
               </form>
             ) : (
               <div className="h-full flex flex-col items-center justify-center text-center p-8 space-y-3">
@@ -749,6 +712,45 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   <Plus className="w-4 h-4" />
                   Add New Product
                 </button>
+              </div>
+            )}
+            </div>
+
+            {draft && (
+              <div className="shrink-0 border-t border-slate-200 bg-[#FAF9F6] px-4 sm:px-6 py-3 space-y-2">
+                {statusMessage && (
+                  <div className={`p-3 rounded-xl border text-xs font-semibold flex items-center gap-2 ${
+                    statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device')
+                      ? 'bg-rose-50 border-rose-200 text-rose-800'
+                      : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                  }`}>
+                    <CheckCircle2 className={`w-4 h-4 shrink-0 ${statusMessage.startsWith('Add a product') || statusMessage.startsWith('Saved on this device') ? 'text-rose-600' : 'text-emerald-600'}`} />
+                    <span>{statusMessage}</span>
+                  </div>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleDeleteProduct(draft.id)}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 active:bg-rose-200 cursor-pointer touch-manipulation"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                    Delete Product
+                  </button>
+
+                  <button
+                    type="button"
+                    onPointerUp={(event) => {
+                      if (event.pointerType === 'mouse') return;
+                      saveDraft();
+                    }}
+                    onClick={() => saveDraft()}
+                    className="inline-flex items-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/20 hover:brightness-105 active:scale-[0.98] active:brightness-95 cursor-pointer touch-manipulation"
+                  >
+                    <Save className="w-4 h-4" />
+                    Save Changes
+                  </button>
+                </div>
               </div>
             )}
           </div>
