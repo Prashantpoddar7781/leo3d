@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FILAMENT_COLORS, ProductItem } from '../data/catalog';
+import { FILAMENT_COLORS, PRODUCTS, ProductItem } from '../data/catalog';
 import { productDemoVideo } from '../data/productDemos';
 import { Box } from 'lucide-react';
 
@@ -10,16 +10,29 @@ interface ProductVisualProps {
 }
 
 const canHoverPlay = () =>
-  window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  window.matchMedia('(any-hover: hover)').matches ||
+  window.matchMedia('(any-pointer: fine)').matches ||
+  window.matchMedia('(hover: hover)').matches;
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const catalogPhotoFor = (productId: string) =>
+  PRODUCTS.find((item) => item.id === productId)?.imageUrl;
+
+const withRetry = (src: string) => {
+  if (!src.startsWith('/')) return src;
+  return `${src.split('?')[0]}?retry=1`;
+};
 
 export const ProductVisual: React.FC<ProductVisualProps> = ({
   product,
   selectedColorId,
   className = '',
 }) => {
+  const fallbackPhoto = catalogPhotoFor(product.id);
+  const preferredPhoto = product.imageUrl || fallbackPhoto || '';
+  const [photoSrc, setPhotoSrc] = useState(preferredPhoto);
   const [imgError, setImgError] = useState(false);
   const [demoPlaying, setDemoPlaying] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -31,9 +44,10 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     FILAMENT_COLORS[0];
 
   useEffect(() => {
+    setPhotoSrc(preferredPhoto);
     setImgError(false);
     setDemoPlaying(false);
-  }, [product.id, product.imageUrl]);
+  }, [product.id, preferredPhoto]);
 
   useEffect(() => {
     if (!demoSrc) return;
@@ -44,24 +58,26 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     const card = root.closest('article') ?? root;
     let hovering = false;
     let inView = false;
+    let visitActive = false;
+    let finishedVisit = false;
+    let playsCompleted = 0;
 
-    const stopDemo = () => {
+    const showStill = () => {
       video.pause();
       video.currentTime = 0;
       setDemoPlaying(false);
     };
 
-    const syncPlayback = () => {
-      if (prefersReducedMotion() || document.hidden) {
-        stopDemo();
-        return;
-      }
-      const shouldPlay = canHoverPlay() ? hovering : inView;
-      if (!shouldPlay) {
-        stopDemo();
-        return;
-      }
+    const endVisit = () => {
+      visitActive = false;
+      finishedVisit = false;
+      playsCompleted = 0;
+      showStill();
+    };
+
+    const playDemo = () => {
       video.muted = true;
+      video.loop = false;
       const playAttempt = video.play();
       if (playAttempt) {
         playAttempt
@@ -72,55 +88,106 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       }
     };
 
-    const onPointerEnter = () => {
+    const startVisit = () => {
+      if (finishedVisit) {
+        showStill();
+        return;
+      }
+      if (visitActive) return;
+      visitActive = true;
+      playsCompleted = 0;
+      video.currentTime = 0;
+      playDemo();
+    };
+
+    const syncPlayback = () => {
+      if (prefersReducedMotion() || document.hidden) {
+        endVisit();
+        return;
+      }
+      const shouldPlay = hovering || (!canHoverPlay() && inView);
+      if (!shouldPlay) {
+        endVisit();
+        return;
+      }
+      startVisit();
+    };
+
+    const onEnter = () => {
       hovering = true;
       syncPlayback();
     };
-    const onPointerLeave = () => {
+    const onLeave = () => {
       hovering = false;
       syncPlayback();
     };
     const onVisibility = () => syncPlayback();
+    const onEnded = () => {
+      if (!visitActive) return;
+      playsCompleted += 1;
+      if (playsCompleted < 2) {
+        video.currentTime = 0;
+        playDemo();
+        return;
+      }
+      visitActive = false;
+      finishedVisit = true;
+      showStill();
+    };
 
-    card.addEventListener('pointerenter', onPointerEnter);
-    card.addEventListener('pointerleave', onPointerLeave);
-    card.addEventListener('mouseenter', onPointerEnter);
-    card.addEventListener('mouseleave', onPointerLeave);
+    card.addEventListener('pointerenter', onEnter);
+    card.addEventListener('pointerleave', onLeave);
+    card.addEventListener('mouseenter', onEnter);
+    card.addEventListener('mouseleave', onLeave);
     document.addEventListener('visibilitychange', onVisibility);
+    video.addEventListener('ended', onEnded);
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        inView = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.55);
+        inView = Boolean(entry?.isIntersecting && entry.intersectionRatio >= 0.45);
         syncPlayback();
       },
-      { threshold: [0, 0.55, 0.75] },
+      { threshold: [0, 0.45, 0.7] },
     );
     observer.observe(root);
 
     return () => {
-      card.removeEventListener('pointerenter', onPointerEnter);
-      card.removeEventListener('pointerleave', onPointerLeave);
-      card.removeEventListener('mouseenter', onPointerEnter);
-      card.removeEventListener('mouseleave', onPointerLeave);
+      card.removeEventListener('pointerenter', onEnter);
+      card.removeEventListener('pointerleave', onLeave);
+      card.removeEventListener('mouseenter', onEnter);
+      card.removeEventListener('mouseleave', onLeave);
       document.removeEventListener('visibilitychange', onVisibility);
+      video.removeEventListener('ended', onEnded);
       observer.disconnect();
       video.pause();
     };
-  }, [demoSrc, product.id]);
+  }, [demoSrc, product.id, photoSrc, imgError]);
 
-  if (product.imageUrl && !imgError) {
+  const handlePhotoError = () => {
+    if (fallbackPhoto && photoSrc.split('?')[0] !== fallbackPhoto) {
+      setPhotoSrc(fallbackPhoto);
+      return;
+    }
+    if (photoSrc.startsWith('/') && !photoSrc.includes('retry=1')) {
+      setPhotoSrc(withRetry(photoSrc));
+      return;
+    }
+    setImgError(true);
+  };
+
+  if (photoSrc && !imgError) {
     return (
       <div
         ref={rootRef}
         className={`relative w-full h-full overflow-hidden bg-slate-100 ${className}`}
       >
         <img
-          src={product.imageUrl}
+          src={photoSrc}
           alt={product.title}
-          loading="lazy"
+          loading="eager"
           decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
+          onError={handlePhotoError}
           className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
             demoPlaying ? 'opacity-0' : 'opacity-100'
           }`}
@@ -131,9 +198,8 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             src={demoSrc}
             muted
             playsInline
-            loop
-            preload="metadata"
-            poster={product.imageUrl}
+            preload="auto"
+            poster={photoSrc}
             aria-hidden="true"
             className={`absolute inset-0 w-full h-full object-contain bg-slate-950 pointer-events-none transition-opacity duration-200 ${
               demoPlaying ? 'opacity-100' : 'opacity-0'
@@ -144,7 +210,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     );
   }
 
-  if (product.imageUrl && imgError) {
+  if ((photoSrc || product.imageUrl) && imgError) {
     return (
       <div
         className={`relative w-full h-full flex flex-col items-center justify-center p-6 bg-slate-100 text-slate-600 ${className}`}
