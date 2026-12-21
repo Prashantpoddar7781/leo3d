@@ -40,7 +40,6 @@
 }
 
 .admin-pane-scroll {
-  -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
 }
 

@@ -43,7 +43,7 @@ export const PRODUCTS: ProductItem[] = [
     title: 'Motorized Chain-Lift Marble Run',
     category: 'games',
     categoryLabel: 'Games & Puzzles',
-    priceLabel: '₹3,500',
+    priceLabel: '₹500',
     printTime: '24 hrs print',
     partsCount: '18 snap-fit parts',
     material: 'Kid-Safe Multi-Color PLA',

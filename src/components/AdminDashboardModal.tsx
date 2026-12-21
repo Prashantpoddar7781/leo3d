@@ -13,7 +13,49 @@ import {
   Sparkles,
   ArrowLeft,
 } from 'lucide-react';
-import { ProductItem } from '../data/catalog';
+import { PRODUCTS, ProductItem } from '../data/catalog';
+
+const photoCandidates = (product: ProductItem): string[] => {
+  const fallback = PRODUCTS.find((item) => item.id === product.id);
+  const seen = new Set<string>();
+  const sources = [
+    ...(product.gallery || []),
+    product.imageUrl,
+    ...(fallback?.gallery || []),
+    fallback?.imageUrl,
+  ];
+  const photos: string[] = [];
+  sources.forEach((src) => {
+    if (!src || seen.has(src)) return;
+    seen.add(src);
+    photos.push(src);
+  });
+  return photos;
+};
+
+const AdminPhoto: React.FC<{
+  product: ProductItem;
+  src?: string;
+  alt: string;
+  className?: string;
+}> = ({ product, src, alt, className }) => {
+  const sources = src ? [src, ...photoCandidates(product).filter((item) => item !== src)] : photoCandidates(product);
+  const [index, setIndex] = useState(0);
+  const current = sources[index];
+  if (!current) return <ImageIcon className="w-4 h-4 text-slate-400" />;
+  return (
+    <img
+      src={current}
+      alt={alt}
+      width={44}
+      height={44}
+      loading="eager"
+      decoding="async"
+      className={className || 'w-full h-full object-cover'}
+      onError={() => setIndex((currentIndex) => currentIndex + 1)}
+    />
+  );
+};
 
 interface AdminDashboardModalProps {
   isOpen: boolean;
@@ -363,7 +405,6 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
             <div className="admin-pane-scroll h-0 min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5 space-y-1.5">
               {products.map((item) => {
                 const isSelected = item.id === draft?.id;
-                const thumb = item.gallery?.[0] || item.imageUrl;
                 return (
                   <div
                     key={item.id}
@@ -376,15 +417,7 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <div className="w-11 h-11 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 shrink-0 flex items-center justify-center">
-                        {thumb ? (
-                          <img
-                            src={thumb}
-                            alt={item.title}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : (
-                          <ImageIcon className="w-4 h-4 text-slate-400" />
-                        )}
+                        <AdminPhoto product={item} alt={item.title} />
                       </div>
                       <div className="min-w-0">
                         <p className="text-xs sm:text-sm font-bold text-slate-900 truncate">
@@ -603,7 +636,8 @@ export const AdminDashboardModal: React.FC<AdminDashboardModalProps> = ({
                           key={`${src.slice(0, 32)}-${idx}`}
                           className="group relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 aspect-[4/3]"
                         >
-                          <img
+                          <AdminPhoto
+                            product={draft}
                             src={src}
                             alt={`Product ${idx + 1}`}
                             className="w-full h-full object-cover"

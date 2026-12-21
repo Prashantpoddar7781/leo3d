@@ -20,6 +20,7 @@ const STORAGE_KEY = 'leo3d_products_v2';
 const FEATURED_SYNC_KEY = 'leo3d_home_featured_v1';
 const INR_SYNC_KEY = 'leo3d_prices_inr_v1';
 const NAME_SYNC_KEY = 'leo3d_name_reyansh_v1';
+const MARBLE_PRICE_SYNC_KEY = 'leo3d_marble_price_500_v1';
 const USD_TO_INR = 92;
 
 const HOME_FEATURED_IDS = new Set([
@@ -29,7 +30,7 @@ const HOME_FEATURED_IDS = new Set([
 ]);
 
 const DEFAULT_INR_PRICES: Record<string, string> = {
-  'marble-run-deluxe': '₹3,500',
+  'marble-run-deluxe': '₹500',
   'oreo-ratchet-spinner': '₹1,100',
   'articulated-pokeball-fidget': '₹1,380',
   'articulated-octopus': '₹1,290',
@@ -96,6 +97,32 @@ const withReyanshName = (list: ProductItem[]): ProductItem[] =>
     story: product.story.replace(/Leo/g, 'Reyansh'),
   }));
 
+const usablePhoto = (src?: string): src is string =>
+  Boolean(src && src.trim() && !src.startsWith('blob:'));
+
+const withCatalogPhotos = (list: ProductItem[]): ProductItem[] =>
+  list.map((product) => {
+    const fallback = PRODUCTS.find((item) => item.id === product.id);
+    if (!fallback?.imageUrl) return product;
+    const gallery = (product.gallery || []).filter(usablePhoto);
+    const imageUrl = usablePhoto(product.imageUrl) ? product.imageUrl : fallback.imageUrl;
+    return {
+      ...product,
+      imageUrl,
+      gallery: gallery.length > 0 ? gallery : fallback.gallery,
+    };
+  });
+
+const withMarblePrice = (list: ProductItem[]): ProductItem[] =>
+  list.map((product) => {
+    if (product.id !== 'marble-run-deluxe') return product;
+    const digits = product.priceLabel.replace(/[^\d]/g, '');
+    if (digits === '3500' || digits === '3588' || digits === '38') {
+      return { ...product, priceLabel: '₹500' };
+    }
+    return product;
+  });
+
 const loadSavedProducts = (): ProductItem[] => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -119,6 +146,11 @@ const loadSavedProducts = (): ProductItem[] => {
       list = withReyanshName(list);
       localStorage.setItem(NAME_SYNC_KEY, '1');
     }
+    if (!localStorage.getItem(MARBLE_PRICE_SYNC_KEY)) {
+      list = withMarblePrice(list);
+      localStorage.setItem(MARBLE_PRICE_SYNC_KEY, '1');
+    }
+    list = withCatalogPhotos(list);
     return list;
   } catch {
     // Fall back to default catalog
