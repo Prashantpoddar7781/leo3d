@@ -14,9 +14,6 @@ const canHoverPlay = () =>
   window.matchMedia('(any-pointer: fine)').matches ||
   window.matchMedia('(hover: hover)').matches;
 
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 const catalogPhotoFor = (productId: string) =>
   PRODUCTS.find((item) => item.id === productId)?.imageUrl;
 
@@ -77,14 +74,18 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
 
     const playDemo = () => {
       video.muted = true;
+      video.defaultMuted = true;
       video.loop = false;
+      video.playsInline = true;
+      setDemoPlaying(true);
       const playAttempt = video.play();
       if (playAttempt) {
-        playAttempt
-          .then(() => setDemoPlaying(true))
-          .catch(() => setDemoPlaying(false));
-      } else {
-        setDemoPlaying(true);
+        playAttempt.catch(() => {
+          window.setTimeout(() => {
+            if (!visitActive) return;
+            void video.play().catch(() => setDemoPlaying(false));
+          }, 120);
+        });
       }
     };
 
@@ -101,11 +102,11 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     };
 
     const syncPlayback = () => {
-      if (prefersReducedMotion() || document.hidden) {
+      if (document.hidden) {
         endVisit();
         return;
       }
-      const shouldPlay = hovering || (!canHoverPlay() && inView);
+      const shouldPlay = hovering || card.matches(':hover') || (!canHoverPlay() && inView);
       if (!shouldPlay) {
         endVisit();
         return;
@@ -119,6 +120,16 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     };
     const onLeave = () => {
       hovering = false;
+      syncPlayback();
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType && event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+      const over = event.target instanceof Node && card.contains(event.target);
+      if (over === hovering) {
+        if (over && (!visitActive || video.paused) && !finishedVisit) syncPlayback();
+        return;
+      }
+      hovering = over;
       syncPlayback();
     };
     const onVisibility = () => syncPlayback();
@@ -139,6 +150,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     card.addEventListener('pointerleave', onLeave);
     card.addEventListener('mouseenter', onEnter);
     card.addEventListener('mouseleave', onLeave);
+    document.addEventListener('pointermove', onPointerMove);
     document.addEventListener('visibilitychange', onVisibility);
     video.addEventListener('ended', onEnded);
 
@@ -156,6 +168,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       card.removeEventListener('pointerleave', onLeave);
       card.removeEventListener('mouseenter', onEnter);
       card.removeEventListener('mouseleave', onLeave);
+      document.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('visibilitychange', onVisibility);
       video.removeEventListener('ended', onEnded);
       observer.disconnect();
@@ -199,6 +212,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
             muted
             playsInline
             preload="auto"
+            disablePictureInPicture
             poster={photoSrc}
             aria-hidden="true"
             className={`absolute inset-0 w-full h-full object-contain bg-slate-950 pointer-events-none transition-opacity duration-200 ${

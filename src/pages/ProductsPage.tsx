@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { FILAMENT_COLORS, ProductCategory, ProductItem } from '../data/catalog';
 import { ProductVisual } from '../components/ProductVisual';
 import { productDemoVideo } from '../data/productDemos';
-import { MarbleRunGame } from '../components/MarbleRunGame';
 
 interface ProductsPageProps {
   products: ProductItem[];
@@ -74,8 +73,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
             Planes, Sculptures &amp; Interactive Games
           </h1>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-            Browse Reyansh&apos;s favorite 3D-printed models below, swap filament colors on the planes
-            and puzzles, or tap and play his live digital Marble Run game!
+            Browse Reyansh&apos;s favorite 3D-printed models below. Tap the Motorized Chain-Lift
+            Marble Run to play the digital game.
           </p>
         </div>
 
@@ -95,13 +94,6 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           </button>
         </div>
       </div>
-
-      {/* Interactive Playable Marble Game Section (Right on Products Page!) */}
-      <MarbleRunGame
-        onRequestCustomGame={() =>
-          onOpenCustomOrder('Custom Motorized Marble Run Game', 'toy-red')
-        }
-      />
 
       {/* Product Catalog Grid */}
       <section id="catalog-grid" className="space-y-5 sm:space-y-6 scroll-mt-20">
@@ -203,7 +195,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                         onClick={() => onSelectProduct(product)}
                         className="px-3 py-1.5 min-h-[38px] rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        Details
+                        {product.id === 'marble-run-deluxe' ? 'Play Game' : 'Details'}
                       </button>
                       <button
                         type="button"

@@ -9,6 +9,7 @@ interface HomePageProps {
   onNavigate: (page: PageId) => void;
   onSelectProduct: (product: ProductItem) => void;
   onOpenCustomOrder: (projectTitle?: string) => void;
+  onPlayGame: () => void;
 }
 
 const LAB_HIGHLIGHTS = [
@@ -77,6 +78,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectProduct,
   onOpenCustomOrder,
+  onPlayGame,
 }) => {
   const featuredList = products.filter((p) => p.featured);
   const featuredProducts = (featuredList.length > 0 ? featuredList : products).slice(0, 3);
@@ -364,7 +366,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="relative">
             <button
               type="button"
-              onClick={() => onNavigate('products')}
+              onClick={onPlayGame}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gradient-to-r from-amber-400 to-amber-300 text-slate-950 text-sm font-bold shadow-md hover:brightness-105 transition-all cursor-pointer"
             >
               <Gamepad2 className="w-4 h-4" />

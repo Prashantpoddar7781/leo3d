@@ -12,6 +12,7 @@ import { BehindTheScenesPage } from './pages/BehindTheScenesPage';
 import { AboutPage } from './pages/AboutPage';
 import { ReviewsPage } from './pages/ReviewsPage';
 import { ProductDetailModal } from './components/ProductDetailModal';
+import { MarbleRunGame } from './components/MarbleRunGame';
 import { CustomOrderModal } from './components/CustomOrderModal';
 import { AdminAuthModal } from './components/AdminAuthModal';
 import { AdminDashboardModal } from './components/AdminDashboardModal';
@@ -172,6 +173,7 @@ export default function App() {
   const [activePage, setActivePage] = useState<PageId>('home');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
+  const [gameOpen, setGameOpen] = useState(false);
   const [orderModalOpen, setOrderModalOpen] = useState(false);
   const [orderInitialProject, setOrderInitialProject] = useState<string | undefined>(undefined);
   const [orderInitialColor, setOrderInitialColor] = useState<string | undefined>(undefined);
@@ -244,6 +246,15 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    if (!gameOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setGameOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [gameOpen]);
+
+  useEffect(() => {
     setSelectedProduct((current) => {
       if (!current) return current;
       const next = products.find((item) => item.id === current.id) || null;
@@ -282,9 +293,19 @@ export default function App() {
 
   const openCustomOrder = (projectTitle?: string, colorId?: string) => {
     setSelectedProduct(null);
+    setGameOpen(false);
     setOrderInitialProject(projectTitle);
     setOrderInitialColor(colorId);
     setOrderModalOpen(true);
+  };
+
+  const openProduct = (product: ProductItem) => {
+    if (product.id === 'marble-run-deluxe' || product.playableOnPage) {
+      setSelectedProduct(null);
+      setGameOpen(true);
+      return;
+    }
+    setSelectedProduct(product);
   };
 
   return (
@@ -385,14 +406,15 @@ export default function App() {
           <HomePage
             products={products}
             onNavigate={navigateTo}
-            onSelectProduct={setSelectedProduct}
+            onSelectProduct={openProduct}
             onOpenCustomOrder={openCustomOrder}
+            onPlayGame={() => setGameOpen(true)}
           />
         )}
         {activePage === 'products' && (
           <ProductsPage
             products={products}
-            onSelectProduct={setSelectedProduct}
+            onSelectProduct={openProduct}
             onOpenCustomOrder={openCustomOrder}
           />
         )}
@@ -444,6 +466,35 @@ export default function App() {
         onClose={() => setSelectedProduct(null)}
         onOrderProduct={(title, colorId) => openCustomOrder(title, colorId)}
       />
+
+      {gameOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-4"
+          onClick={() => setGameOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Chain-Lift Marble Run game"
+            className="relative w-full max-w-5xl max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setGameOpen(false)}
+              aria-label="Close marble run game"
+              className="absolute top-3 right-3 z-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-white hover:bg-slate-900 cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <MarbleRunGame
+              onRequestCustomGame={() =>
+                openCustomOrder('Custom Motorized Marble Run Game', 'toy-red')
+              }
+            />
+          </div>
+        </div>
+      )}
 
       <CustomOrderModal
         isOpen={orderModalOpen}
