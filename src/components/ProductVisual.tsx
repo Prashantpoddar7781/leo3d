@@ -57,7 +57,6 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     let inView = false;
     let visitActive = false;
     let finishedVisit = false;
-    let playsCompleted = 0;
 
     const showStill = () => {
       video.pause();
@@ -68,7 +67,6 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     const endVisit = () => {
       visitActive = false;
       finishedVisit = false;
-      playsCompleted = 0;
       showStill();
     };
 
@@ -96,7 +94,6 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       }
       if (visitActive) return;
       visitActive = true;
-      playsCompleted = 0;
       video.currentTime = 0;
       playDemo();
     };
@@ -135,12 +132,6 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
     const onVisibility = () => syncPlayback();
     const onEnded = () => {
       if (!visitActive) return;
-      playsCompleted += 1;
-      if (playsCompleted < 2) {
-        video.currentTime = 0;
-        playDemo();
-        return;
-      }
       visitActive = false;
       finishedVisit = true;
       showStill();
