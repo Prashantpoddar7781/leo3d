@@ -127,7 +127,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   className="inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-gradient-to-r from-indigo-600 via-blue-600 to-violet-600 text-white text-sm font-semibold shadow-md shadow-indigo-600/25 hover:shadow-lg hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer whitespace-nowrap"
                 >
                   <Gamepad2 className="w-4 h-4" />
-                  Explore Models &amp; Play Game
+                  Explore Models
                 </button>
                 <button
                   type="button"
